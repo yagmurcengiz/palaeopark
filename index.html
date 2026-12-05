@@ -1,0 +1,2801 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <title>PalaeoPark — Paleontoloji Keşif Merkezi (Zoofari Şablonu)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="Paleontoloji, Fosil, Dinozor, Keşif Merkezi, Kocaeli, Zoofari">
+    <meta name="description" content="PalaeoPark Paleontoloji Keşif Merkezi — Zoofari Bootstrap 5 Responsive Şablon Tabanlı Web Projesi">
+
+    <!-- Favicon (Zoofari img/ klasörü uyumlu) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B7F4D'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%A6%B4%3C/text%3E%3C/svg%3E">
+
+    <!-- Google Web Fonts (Zoofari Orijinal Fontları: Open Sans & Quicksand) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheets (Zoofari Standart: Font Awesome & Bootstrap Icons) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Zoofari Libraries Stylesheet (Yerel lib/ klasörü + CDN Yedeği) -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap 5 Stylesheet (Zoofari css/bootstrap.min.css + CDN Yedeği) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Zoofari Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <!-- Chart.js (Sayılarla PalaeoPark Grafikleri İçin) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+    <!-- Zoofari Orijinal Tema Değişkenleri ve PalaeoPark Özelleştirmeleri -->
+    <style>
+        :root {
+            --primary: #1B7F4D;
+            --primary-dark: #14633A;
+            --light: #F3F4F5;
+            --dark: #282F34;
+            --darker: #1B2024;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #555;
+            overflow-x: hidden;
+            background-color: #ffffff;
+        }
+
+        h1, h2, h3, h4, h5, h6, .display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* Zoofari Primary & Dark Override */
+        .text-primary { color: var(--primary) !important; }
+        .bg-primary { background-color: var(--primary) !important; }
+        .border-primary { border-color: var(--primary) !important; }
+        .bg-dark { background-color: var(--dark) !important; }
+        .bg-light { background-color: var(--light) !important; }
+        .bg-primary.bg-opacity-10 { background-color: rgba(27, 127, 77, 0.12) !important; }
+
+        .bg-white.bg-opacity-10 { background-color: rgba(255, 255, 255, 0.08) !important; }
+.bg-dark.bg-opacity-75 { background-color: rgba(40, 47, 52, 0.82) !important; }
+
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.25s ease;
+        }
+        .btn-primary:hover, .btn-primary:focus {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+            color: #ffffff;
+        }
+
+        .btn-outline-primary {
+            color: var(--primary);
+            border-color: var(--primary);
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        .btn-outline-primary:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-dark {
+            background-color: var(--dark);
+            border-color: var(--dark);
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        /* Zoofari Navbar */
+        .navbar {
+            transition: 0.4s;
+        }
+        .navbar .navbar-nav .nav-link {
+            margin-right: 18px;
+            padding: 20px 0;
+            color: var(--dark);
+            font-size: 14px;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+        }
+        .navbar .navbar-nav .nav-link:hover,
+        .navbar .navbar-nav .nav-link.active {
+            color: var(--primary);
+        }
+        .navbar .dropdown-menu {
+            border-radius: 12px;
+            border: 1px solid #eef0f2;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+            padding: 8px;
+        }
+        .navbar .dropdown-item {
+            border-radius: 8px;
+            padding: 9px 14px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .navbar .dropdown-item:hover {
+            background-color: rgba(27, 127, 77, 0.12);
+            color: var(--primary-dark);
+        }
+        @media (max-width: 1399.98px) {
+            .navbar .navbar-nav .nav-link {
+                margin-right: 0;
+                padding: 10px 0;
+            }
+        }
+
+        /* Zoofari Split Header & Owl Carousel (Pexels: T-Rex İskeleti) */
+        .header-bg {
+            background: linear-gradient(rgba(27, 32, 36, 0.82), rgba(27, 32, 36, 0.82)),
+                        url('img/dino1.jpg') center center no-repeat;
+            background-size: cover;
+        }
+        .header-carousel .owl-nav {
+            position: absolute;
+            width: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 18px;
+            pointer-events: none;
+        }
+        .header-carousel .owl-nav .owl-prev,
+        .header-carousel .owl-nav .owl-next {
+            pointer-events: auto;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            background: rgba(40, 47, 52, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            font-size: 18px;
+            transition: .3s;
+        }
+        .header-carousel .owl-nav .owl-prev:hover,
+        .header-carousel .owl-nav .owl-next:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        .header-carousel .owl-dots {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+        .header-carousel .owl-dot span {
+            width: 12px !important;
+            height: 12px !important;
+            background: rgba(255, 255, 255, 0.5) !important;
+            border-radius: 50% !important;
+            display: block;
+        }
+        .header-carousel .owl-dot.active span {
+            background: var(--primary) !important;
+            width: 28px !important;
+            border-radius: 8px !important;
+        }
+
+        .hero-slide-card {
+            position: relative;
+            height: 540px;
+            cursor: pointer;
+            overflow: hidden;
+        }
+        .hero-slide-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .hero-slide-card:hover img {
+            transform: scale(1.04);
+        }
+        .hero-slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(27, 32, 36, 0.92) 0%, rgba(27, 32, 36, 0.35) 55%, rgba(27, 32, 36, 0.1) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 36px 40px 52px 40px;
+            color: #ffffff;
+        }
+
+        /* Zoofari Facts Counter Band (Pexels: Müze Dinozor İskeleti) */
+        .facts-bg {
+            background: linear-gradient(rgba(27, 32, 36, 0.88), rgba(27, 32, 36, 0.88)),
+                        url('img/dino2.jpg') center center no-repeat;
+            background-size: cover;
+        }
+
+        /* Zoofari Animal / Dino Gallery Hover Card */
+        .animal-item {
+            position: relative;
+            display: block;
+            overflow: hidden;
+            border-radius: 16px;
+            height: 310px;
+            background: var(--dark);
+        }
+        .animal-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .animal-item:hover img {
+            transform: scale(1.08);
+        }
+        .animal-item .animal-text {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(27, 32, 36, 0.94) 10%, rgba(27, 32, 36, 0.25) 65%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 22px;
+            color: #ffffff;
+        }
+
+        /* Zoofari Visiting Hours Band (Pexels: Laboratuvar) */
+        .visiting-hours {
+            background: linear-gradient(rgba(27, 32, 36, 0.9), rgba(27, 32, 36, 0.9)),
+                        url('img/dino3.jpg') center center no-repeat;
+            background-size: cover;
+        }
+        .visiting-hours .list-group-item {
+            display: flex;
+            justify-content: space-between;
+            color: var(--light);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.14);
+            padding: 12px 16px;
+        }
+
+        /* Page Header Banner (Pexels: T-Rex Kafatası) */
+        .page-header-banner {
+            background: linear-gradient(rgba(27, 32, 36, 0.85), rgba(27, 32, 36, 0.85)),
+                        url('img/dino4.jpg') center center no-repeat;
+            background-size: cover;
+            padding: 70px 0;
+        }
+
+        /* Cards & Interactive Helpers */
+        .zoo-card {
+            border: 1px solid #eceff2;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            background: #ffffff;
+        }
+        .zoo-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 32px rgba(40, 47, 52, 0.1);
+        }
+
+        .about-photo-frame {
+            border: 4px solid var(--primary);
+            border-radius: 20px;
+            padding: 8px;
+            background-color: #ffffff;
+            box-shadow: 0 14px 32px rgba(40, 47, 52, 0.12);
+            overflow: hidden;
+        }
+        .about-photo-frame img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+        }
+
+        /* Zoofari Footer (Şablondaki eski hayvanat bahçesi arka planını ezer - Pexels T-Rex Kafatası) */
+        .footer {
+            background: linear-gradient(rgba(20, 26, 24, 0.93), rgba(17, 21, 24, 0.96)),
+                        url('img/dino4.jpg') center center no-repeat !important;
+            background-size: cover !important;
+            color: #c5cbd0;
+        }
+        .footer .btn.btn-link {
+            display: block;
+            margin-bottom: 6px;
+            padding: 0;
+            text-align: left;
+            color: #c5cbd0;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: .3s;
+            background: transparent;
+            border: none;
+        }
+        .footer .btn.btn-link:hover {
+            color: var(--primary);
+            letter-spacing: 0.4px;
+        }
+        .footer .btn-social {
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            transition: .3s;
+        }
+        .footer .btn-social:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Admin Shell Layout */
+        .admin-sidebar {
+            background-color: var(--dark);
+            min-height: 100vh;
+            color: #ffffff;
+        }
+        .admin-nav-btn {
+            border-radius: 10px;
+            padding: 11px 15px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #cfd6dc;
+            background: transparent;
+            border: none;
+            width: 100%;
+            text-align: left;
+            transition: 0.2s;
+        }
+        .admin-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+        .admin-nav-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        /* Toast Notification */
+        #toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1090;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 360px;
+        }
+        .custom-toast {
+            background: var(--dark);
+            color: #ffffff;
+            border-left: 4px solid var(--primary);
+            border-radius: 12px;
+            padding: 14px 18px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: fadeInUpToast 0.3s ease;
+        }
+        .custom-toast.toast-error { border-left-color: #dc3545; }
+        .custom-toast.toast-info { border-left-color: #0dcaf0; }
+        @keyframes fadeInUpToast {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chart-box {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        .view-hidden {
+            display: none !important;
+        }
+
+        /* ==================== DUZELTMELER (responsive, menu, erisilebilirlik) ==================== */
+
+        /* Sablonun style.css'inde .navbar.sticky-top {top:-100px} var ve main.js yuklenmedigi icin menu kayboluyordu */
+        .navbar.sticky-top { top: 0 !important; z-index: 1030; }
+        .navbar .navbar-nav .nav-link, .navbar .btn { white-space: nowrap; }
+        @media (min-width: 1400px) and (max-width: 1699.98px) {
+            .navbar { padding-left: 1rem !important; padding-right: 1rem !important; }
+            .navbar .navbar-nav .nav-link { margin-right: 8px; font-size: 13px; }
+            .navbar .btn { padding-left: .75rem !important; padding-right: .75rem !important; font-size: 13px; }
+        }
+        @media (min-width: 1700px) { .navbar .navbar-nav .nav-link { margin-right: 14px; } }
+
+        /* Uzun e-posta/metinler ve tablolar telefonda tasmasin (yana kayma sorununun asil nedeni) */
+        main td, main th, main p, main h6, main .small { overflow-wrap: anywhere; }
+        .visiting-hours table { width: 100%; table-layout: fixed; }
+        .visiting-hours .list-group-item { gap: 12px; }
+        .d-flex.gap-3 > div { min-width: 0; }
+
+        /* Slider: owl-nav tasmasi sayfayi yana kaydiriyordu */
+        .header-carousel { position: relative; overflow: hidden; }
+        .header-carousel .owl-nav { left: 0; right: 0; width: auto; }
+        @media (max-width: 575.98px) {
+            .hero-slide-card { height: 420px; }
+            .hero-slide-overlay { padding: 24px 20px 48px 20px; }
+            .hero-slide-overlay h3 { font-size: 1.25rem; }
+        }
+
+        /* Sayfa ust bannerlari mobilde daha az bosluk */
+        @media (max-width: 767.98px) { .page-header-banner { padding: 44px 0; } }
+
+        /* Yonetim paneli: telefonda tasma ve 100vh kenar cubugu duzeltmeleri */
+        #admin-shell { max-width: 100%; overflow-x: hidden; }
+        #admin-shell .row > * { min-width: 0; }
+        #admin-shell .list-group-item, #admin-shell td, #admin-shell p { overflow-wrap: anywhere; }
+        @media (max-width: 991.98px) {
+            .admin-sidebar { min-height: auto; }
+            .admin-sidebar .d-flex.flex-column.gap-1 { flex-direction: row !important; flex-wrap: wrap; }
+            .admin-sidebar .admin-nav-btn { width: auto; flex: 1 1 46%; }
+            .admin-sidebar .pt-3.border-top { flex-direction: row !important; flex-wrap: wrap; }
+        }
+        .modal { overflow-x: hidden; }
+        .modal-body, .modal-title { overflow-wrap: anywhere; }
+        @media (max-width: 575.98px) { #toast-container { left: 12px; right: 12px; max-width: none; } }
+
+        /* Erisilebilirlik: klavye odagi her yerde gorunur */
+        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible,
+        [tabindex]:focus-visible { outline: 3px solid #F59E0B !important; outline-offset: 2px; }
+        .text-muted { color: #5b6670 !important; }
+    </style>
+
+    <!-- Erken Yüklenen Görsel Yedekleyici (Kırık Görsel Önleyici) -->
+    <script>
+        window.handleImgFallback = function (imgEl, label) {
+            if (!imgEl || imgEl.dataset.fallbackApplied) return;
+            imgEl.dataset.fallbackApplied = 'true';
+            const safe = String(label || 'PalaeoPark').replace(/[&<>"']/g, '');
+            const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='900' height='600'><rect width='900' height='600' fill='#282F34'/><text x='450' y='310' text-anchor='middle' font-family='Arial,sans-serif' font-size='34' fill='#7bd8a4'>" + safe + "</text></svg>";
+            imgEl.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        };
+    </script>
+</head>
+
+<body>
+    <a href="#main-content" class="visually-hidden-focusable position-absolute p-2 bg-white text-dark" style="z-index:2000">İçeriğe geç</a>
+    <!-- ==================== TOAST BİLDİRİM ALANI ==================== -->
+    <div id="toast-container"></div>
+
+    <!-- ==================== DUYURU DETAY MODALI (BOOTSTRAP 5) ==================== -->
+    <div class="modal fade" id="announcementModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+                <div class="modal-header bg-light border-bottom px-4 py-3">
+                    <div>
+                        <span id="modal-ann-category" class="badge bg-primary rounded-pill me-2"></span>
+                        <small id="modal-ann-date" class="text-muted fw-semibold"></small>
+                        <h5 id="modal-ann-title" class="modal-title fw-bold mt-1 mb-0"></h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="rounded-3 overflow-hidden mb-4 bg-dark">
+                        <img id="modal-ann-img" src="" alt="Duyuru Görseli" class="w-100" style="height: 240px; object-fit: cover;">
+                    </div>
+                    <p id="modal-ann-content" class="text-secondary lh-lg mb-4" style="white-space: pre-line;"></p>
+                    <div id="modal-ann-files-section" class="border-top pt-3 d-none">
+                        <h6 class="text-uppercase text-muted small fw-bold mb-3">
+                            <i class="fa-solid fa-paperclip text-primary me-1"></i> Ekli Belgeler &amp; Dosyalar
+                        </h6>
+                        <div id="modal-ann-files" class="d-flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light border-top">
+                    <button type="button" class="btn btn-dark px-4" data-bs-dismiss="modal">Kapat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== GİZLİ YÖNETİCİ GİRİŞ MODALI ==================== -->
+    <div class="modal fade" id="adminLoginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 420px;">
+            <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+                <div class="modal-header bg-dark text-white border-0 px-4 py-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-primary text-white rounded-3 d-flex align-items-center justify-content-center" style="width:40px; height:40px;">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title text-white mb-0">Personel Girişi</h5>
+                            <small class="text-white-50">PalaeoPark İçerik Yönetim Sistemi</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="modal-body p-4">
+                    <div class="mb-3">
+                        <label for="login-username" class="form-label small fw-bold text-dark">Kullanıcı Adı</label>
+                        <input type="text" id="login-username" class="form-control rounded-3" required autocomplete="username" placeholder="Kullanıcı adınızı girin">
+                    </div>
+                    <div class="mb-3">
+                        <label for="login-password" class="form-label small fw-bold text-dark">Şifre</label>
+                        <input type="password" id="login-password" class="form-control rounded-3" required autocomplete="current-password" placeholder="••••••••">
+                    </div>
+                    <div id="login-error-msg" class="alert alert-danger py-2 small d-none" role="alert">
+                        <i class="fa-solid fa-triangle-exclamation me-1"></i> Hatalı kullanıcı adı veya şifre.
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2">
+                        <i class="fa-solid fa-right-to-bracket me-1"></i> Giriş Yap
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ZİYARETÇİ GİRİŞ YAP / KAYIT OL MODALI ==================== -->
+    <div class="modal fade" id="userAuthModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 440px;">
+            <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+                <div class="modal-header bg-dark text-white border-0 px-4 py-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-primary text-white rounded-3 d-flex align-items-center justify-content-center" style="width:40px; height:40px;">
+                            <i class="fa-solid fa-user-astronaut"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title text-white mb-0">Kaşif Üyeliği</h5>
+                            <small class="text-white-50">Bilet, atölye ve siparişlerinizi yönetin</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="btn-group w-100 mb-4" role="group">
+                        <button type="button" id="auth-tab-login" onclick="switchUserAuthTab('login')" class="btn btn-primary fw-semibold">Giriş Yap</button>
+                        <button type="button" id="auth-tab-register" onclick="switchUserAuthTab('register')" class="btn btn-light border fw-semibold">Kayıt Ol</button>
+                    </div>
+
+                    <!-- Ziyaretçi Giriş Formu -->
+                    <form id="user-login-form" onsubmit="handleUserLogin(event)">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-dark" for="user-login-email">E-Posta Adresi *</label>
+                            <input type="email" id="user-login-email" class="form-control rounded-3" required placeholder="ornek@eposta.com">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-dark" for="user-login-pass">Şifre *</label>
+                            <input type="password" id="user-login-pass" class="form-control rounded-3" required placeholder="••••••••">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2">
+                            <i class="fa-solid fa-right-to-bracket me-1"></i> Giriş Yap
+                        </button>
+                        <p class="small text-muted text-center mt-3 mb-0">
+                            Henüz hesabınız yok mu? <a href="#" onclick="event.preventDefault(); switchUserAuthTab('register')" class="text-primary fw-bold text-decoration-none">Hemen Kayıt Olun</a>
+                        </p>
+                    </form>
+
+                    <!-- Ziyaretçi Kayıt Formu -->
+                    <form id="user-register-form" onsubmit="handleUserRegister(event)" class="d-none">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-dark" for="user-reg-name">Adınız Soyadınız *</label>
+                            <input type="text" id="user-reg-name" class="form-control rounded-3" required placeholder="Örn: Elif Yılmaz">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-dark" for="user-reg-email">E-Posta Adresi *</label>
+                            <input type="email" id="user-reg-email" class="form-control rounded-3" required placeholder="ornek@eposta.com">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-dark" for="user-reg-pass">Şifre Oluşturun *</label>
+                            <input type="password" id="user-reg-pass" class="form-control rounded-3" required minlength="4" placeholder="En az 4 karakter">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2">
+                            <i class="fa-solid fa-user-plus me-1"></i> Kayıt Ol ve Giriş Yap
+                        </button>
+                        <p class="small text-muted text-center mt-3 mb-0">
+                            Zaten kaydınız var mı? <a href="#" onclick="event.preventDefault(); switchUserAuthTab('login')" class="text-primary fw-bold text-decoration-none">Giriş Yapın</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- ÖN YÜZ (PUBLIC ZOOFARI SITE SHELL)                                     -->
+    <!-- ====================================================================== -->
+    <div id="public-shell">
+
+        <!-- ZOOFARI TOPBAR START -->
+        <div class="container-fluid bg-light p-0 wow fadeIn" data-wow-delay="0.1s">
+            <div class="row gx-0 d-none d-lg-flex">
+                <div class="col-lg-7 px-5 text-start">
+                    <div class="h-100 d-inline-flex align-items-center py-3 me-4">
+                        <small class="fa fa-map-marker-alt text-primary me-2"></small>
+                        <small>Kozluk Mah. Sekapark Sahil Yolu No:42, İzmit / Kocaeli</small>
+                    </div>
+                    <div class="h-100 d-inline-flex align-items-center py-3">
+                        <small class="far fa-clock text-primary me-2"></small>
+                        <small>Salı - Pazar : 09:00 - 18:00</small>
+                    </div>
+                </div>
+                <div class="col-lg-5 px-5 text-end">
+                    <div class="h-100 d-inline-flex align-items-center py-3 me-4">
+                        <small class="fa fa-phone-alt text-primary me-2"></small>
+                        <small>+90 (262) 321 45 67</small>
+                    </div>
+                    <div class="h-100 d-inline-flex align-items-center">
+                        <a class="btn btn-sm-square bg-white text-primary me-1 rounded-2" href="https://www.facebook.com/palaeopark" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-sm-square bg-white text-primary me-1 rounded-2" href="https://www.instagram.com/palaeopark" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a class="btn btn-sm-square bg-white text-primary rounded-2" href="https://www.youtube.com/@palaeopark" target="_blank" rel="noopener noreferrer" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- ZOOFARI TOPBAR END -->
+
+        <!-- ZOOFARI STICKY NAVBAR START -->
+        <nav class="navbar navbar-expand-xxl bg-white navbar-light sticky-top py-lg-0 px-4 px-lg-5 shadow-sm wow fadeIn" data-wow-delay="0.1s">
+            <a href="#home" onclick="event.preventDefault(); navigateTo('home')" class="navbar-brand d-flex align-items-center gap-2 p-0">
+                <div class="bg-primary text-white rounded-3 d-flex align-items-center justify-content-center shadow-sm" style="width:42px; height:42px;">
+                    <i class="fa-solid fa-bone fs-5" style="transform: rotate(-45deg);"></i>
+                </div>
+                <div>
+                    <h4 class="m-0 text-dark fw-bold" style="line-height:1;">Palaeo<span class="text-primary">Park</span></h4>
+                    <small class="text-muted d-block" style="font-size:10px; letter-spacing:0.6px;">PALEONTOLOJİ KEŞİF MERKEZİ</small>
+                </div>
+            </a>
+
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Menü">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse py-3 py-xxl-0" id="navbarCollapse">
+                <div class="navbar-nav ms-auto align-items-xxl-center">
+                    <a class="nav-item nav-link active" data-nav="home" href="#" onclick="event.preventDefault(); navigateTo('home'); closeMobileNav()">Ana Sayfa</a>
+                    <a class="nav-item nav-link" data-nav="about" href="#" onclick="event.preventDefault(); navigateTo('about'); closeMobileNav()">Hakkımızda</a>
+                    <a class="nav-item nav-link" data-nav="mission" href="#" onclick="event.preventDefault(); navigateTo('mission'); closeMobileNav()">Misyon-Vizyon</a>
+
+                    <!-- Alt Menü: Ürünlerimiz -->
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" data-nav="products" href="#" role="button" aria-expanded="false" data-bs-toggle="dropdown">Ürünlerimiz</a>
+                        <div class="dropdown-menu rounded-3 m-0">
+                            <a class="dropdown-item" href="#" onclick="event.preventDefault(); navigateTo('products', 'Tümü'); closeMobileNav()"><i class="fa-solid fa-layer-group text-primary me-2"></i>Tüm Ürün &amp; Hizmetler</a>
+                            <a class="dropdown-item" href="#" onclick="event.preventDefault(); navigateTo('products', 'Fosil Kazı Kiti'); closeMobileNav()"><i class="fa-solid fa-hammer text-primary me-2"></i>Fosil Kazı Kiti</a>
+                            <a class="dropdown-item" href="#" onclick="event.preventDefault(); navigateTo('products', 'VR Zaman Yolculuğu Bileti'); closeMobileNav()"><i class="fa-solid fa-vr-cardboard text-primary me-2"></i>VR Zaman Yolculuğu Bileti</a>
+                            <a class="dropdown-item" href="#" onclick="event.preventDefault(); navigateTo('products', 'Rehberli Müze Turu'); closeMobileNav()"><i class="fa-solid fa-ticket text-primary me-2"></i>Rehberli Müze Turu</a>
+                            <a class="dropdown-item" href="#" onclick="event.preventDefault(); navigateTo('products', 'Paleontoloji Eğitim Atölyesi'); closeMobileNav()"><i class="fa-solid fa-graduation-cap text-primary me-2"></i>Paleontoloji Eğitim Atölyesi</a>
+                        </div>
+                    </div>
+
+                    <!-- Alt Menü: Birimlerimiz -->
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" data-nav="units" href="#" role="button" aria-expanded="false" data-bs-toggle="dropdown">Birimlerimiz</a>
+                        <div class="dropdown-menu rounded-3 m-0">
+                            <a class="dropdown-item" href="#" onclick="event.preventDefault(); navigateTo('units', 'all'); closeMobileNav()"><i class="fa-solid fa-building text-primary me-2"></i>Tüm Birimlerimiz</a>
+                            <a class="dropdown-item" href="#" onclick="event.preventDefault(); navigateTo('units', 'restorasyon'); closeMobileNav()"><i class="fa-solid fa-microscope text-primary me-2"></i>Fosil Restorasyon Laboratuvarı</a>
+                            <a class="dropdown-item" href="#" onclick="event.preventDefault(); navigateTo('units', 'dijital-3d'); closeMobileNav()"><i class="fa-solid fa-cubes text-primary me-2"></i>Dijital Arşiv ve 3D Tarama</a>
+                            <a class="dropdown-item" href="#" onclick="event.preventDefault(); navigateTo('units', 'cocuk-akademi'); closeMobileNav()"><i class="fa-solid fa-children text-primary me-2"></i>Çocuk Keşif Akademisi</a>
+                        </div>
+                    </div>
+
+                    <a class="nav-item nav-link" data-nav="journey" href="#" onclick="event.preventDefault(); navigateTo('journey'); closeMobileNav()">Fosil Yolculuğu</a>
+                    <a class="nav-item nav-link" data-nav="stats" href="#" onclick="event.preventDefault(); navigateTo('stats'); closeMobileNav()">Sayılarla PalaeoPark</a>
+                    <a class="nav-item nav-link" data-nav="announcements" href="#" onclick="event.preventDefault(); navigateTo('announcements'); closeMobileNav()">Duyurular</a>
+                    <a class="nav-item nav-link" data-nav="contact" href="#" onclick="event.preventDefault(); navigateTo('contact'); closeMobileNav()">İletişim</a>
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-2 ms-xxl-2 mt-2 mt-xxl-0">
+                    <div id="nav-user-area">
+                        <button onclick="openUserAuthModal('login'); closeMobileNav()" class="btn btn-outline-primary px-3 py-2">
+                            <i class="fa-regular fa-user me-1"></i> Giriş Yap / Kayıt Ol
+                        </button>
+                    </div>
+                    <button onclick="navigateTo('products', 'Tümü'); closeMobileNav()" class="btn btn-primary px-3 py-2">
+                        Bilet &amp; Tur Al <i class="fa fa-arrow-right ms-1"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <!-- ZOOFARI STICKY NAVBAR END -->
+
+        <!-- ==================== MAIN CONTENT VIEWS ==================== -->
+        <main id="main-content" tabindex="-1">
+
+            <!-- ==================== VIEW 1: ANA SAYFA (ZOOFARI INDEX) ==================== -->
+            <section id="view-home" class="page-view">
+
+                <!-- ZOOFARI SPLIT HEADER & OWL CAROUSEL (3+ OTOMATİK & TIKLANABİLİR ÜRÜN SLIDERI) -->
+                <div class="container-fluid bg-dark p-0 mb-5">
+                    <div class="row g-0 flex-column-reverse flex-lg-row">
+                        <div class="col-lg-5 p-0 wow fadeIn" data-wow-delay="0.1s">
+                            <div class="header-bg h-100 d-flex flex-column justify-content-center p-4 p-sm-5">
+                                <span class="badge bg-primary align-self-start px-3 py-2 rounded-pill mb-3">
+                                    <i class="fa-solid fa-compass me-1"></i> Kocaeli Paleontoloji Keşif Merkezi
+                                </span>
+                                <h1 class="display-5 text-white mb-4">Milyonlarca Yıl Öncesinin Devleriyle Tanışın</h1>
+                                <p class="text-white-50 mb-4 lh-lg">
+                                    Gerçek fosil koleksiyonları, VR zaman yolculuğu deneyimi ve uygulamalı kazı atölyeleriyle Anadolu’nun tarih öncesi mirasını keşfedin.
+                                </p>
+                                <div class="d-flex flex-wrap align-items-center gap-3 pt-2">
+                                    <button onclick="navigateTo('products', 'Tümü')" class="btn btn-primary py-3 px-4">
+                                        Ürün &amp; Turları İncele
+                                    </button>
+                                    <button onclick="navigateTo('journey')" class="btn btn-outline-light py-3 px-4 rounded-3">
+                                        <i class="fa-solid fa-graduation-cap text-primary me-2"></i>Fosil Yolculuğu
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-7 p-0 wow fadeIn" data-wow-delay="0.3s">
+                            <!-- Zoofari Owl Carousel: Otomatik ilerleyen ve tıklandığında ürün detayına giden slider -->
+                            <div id="hero-owl-carousel" class="owl-carousel header-carousel">
+                                <div class="hero-slide-card" role="link" tabindex="0" onkeydown="if(event.key==='Enter')navigateTo('product-detail', 1)" onclick="navigateTo('product-detail', 1)">
+                                    <img src="img/dino1.jpg" onerror="handleImgFallback(this, 'T-Rex Fosil Kazı Kiti')" alt="T-Rex Profesyonel Fosil Kazı Kiti">
+                                    <div class="hero-slide-overlay">
+                                        <span class="badge bg-primary align-self-start rounded-pill px-3 py-2 mb-2">En Çok Tercih Edilen • Fosil Kazı Kiti</span>
+                                        <h3 class="text-white mb-2">T-Rex Profesyonel Fosil Kazı Kiti</h3>
+                                        <p class="text-white-50 small mb-3" style="max-width:520px;">1:15 ölçekli T-Rex kafatası ve iskelet bloğu, çelik keski, ahşap tokmak ve Türkçe paleontoloji rehberi.</p>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <span class="btn btn-primary btn-sm px-3 py-2">Ürünü İncele <i class="fa-solid fa-arrow-right ms-1"></i></span>
+                                            <span class="fw-bold text-primary fs-5">1.250 ₺</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="hero-slide-card" role="link" tabindex="0" onkeydown="if(event.key==='Enter')navigateTo('product-detail', 2)" onclick="navigateTo('product-detail', 2)"><img src="img/dino5.jpg" onerror="handleImgFallback(this, 'VR Zaman Yolculuğu')" alt="VR Zaman Yolculuğu Bileti">
+                                    <div class="hero-slide-overlay">
+                                        <span class="badge bg-primary align-self-start rounded-pill px-3 py-2 mb-2">Yeni Teknoloji • VR Zaman Yolculuğu Bileti</span>
+                                        <h3 class="text-white mb-2">VR Zaman Yolculuğu Bileti (Jura &amp; Kretase)</h3>
+                                        <p class="text-white-50 small mb-3" style="max-width:520px;">360° sanal gerçeklik gözlükleriyle 68 milyon yıl öncesine giderek Brachiosaurus ve T-Rex sürülerinin arasında yürüyün.</p>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <span class="btn btn-primary btn-sm px-3 py-2">Ürünü İncele <i class="fa-solid fa-arrow-right ms-1"></i></span>
+                                            <span class="fw-bold text-primary fs-5">540 ₺</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="hero-slide-card" role="link" tabindex="0" onkeydown="if(event.key==='Enter')navigateTo('product-detail', 3)" onclick="navigateTo('product-detail', 3)">
+                                    <img src="img/dino2.jpg" onerror="handleImgFallback(this, 'VIP Rehberli Tur')" alt="VIP Rehberli Müze ve Restorasyon Turu">
+                                    <div class="hero-slide-overlay">
+                                        <span class="badge bg-primary align-self-start rounded-pill px-3 py-2 mb-2">Hafta Sonu Özel • Rehberli Müze Turu</span>
+                                        <h3 class="text-white mb-2">VIP Rehberli Müze &amp; Restorasyon Turu</h3>
+                                        <p class="text-white-50 small mb-3" style="max-width:520px;">Uzman paleontolog eşliğinde Triceratops ve T-Rex galerileri ile kapalı restorasyon laboratuvarı gezisi.</p>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <span class="btn btn-primary btn-sm px-3 py-2">Ürünü İncele <i class="fa-solid fa-arrow-right ms-1"></i></span>
+                                            <span class="fw-bold text-primary fs-5">890 ₺</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ZOOFARI FACTS COUNTER BAND -->
+                <div class="container-fluid facts-bg py-5">
+                    <div class="container py-3">
+                        <div class="row g-4 text-center text-white">
+                            <div class="col-6 col-lg-3 wow fadeIn" data-wow-delay="0.1s">
+                                <i class="fa-solid fa-bone fa-2x text-primary mb-2"></i>
+                                <h2 id="counter-fossils" class="text-white mb-1">1.480+</h2>
+                                <small class="text-white-50">Sergilenen Fosil Örneği</small>
+                            </div>
+                            <div class="col-6 col-lg-3 wow fadeIn" data-wow-delay="0.2s">
+                                <i class="fa-solid fa-users fa-2x text-primary mb-2"></i>
+                                <h2 id="counter-visitors" class="text-white mb-1">84.500+</h2>
+                                <small class="text-white-50">Yıllık Ziyaretçi</small>
+                            </div>
+                            <div class="col-6 col-lg-3 wow fadeIn" data-wow-delay="0.3s">
+                                <i class="fa-solid fa-mountain-sun fa-2x text-primary mb-2"></i>
+                                <h2 id="counter-digs" class="text-white mb-1">12</h2>
+                                <small class="text-white-50">Aktif Kazı Sahası</small>
+                            </div>
+                            <div class="col-6 col-lg-3 wow fadeIn" data-wow-delay="0.4s">
+                                <i class="fa-solid fa-user-graduate fa-2x text-primary mb-2"></i>
+                                <h2 id="counter-experts" class="text-white mb-1">38</h2>
+                                <small class="text-white-50">Uzman Paleontolog</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DİNOZOR & FOSİL KOLEKSİYONU (ZOOFARI ANIMAL GALLERY) -->
+                <div class="container-xxl py-5">
+                    <div class="container">
+                        <div class="row g-4 mb-4 align-items-end wow fadeInUp" data-wow-delay="0.1s">
+                            <div class="col-lg-7">
+                                <p class="fw-bold mb-1"><span class="text-primary me-2">#</span>Koleksiyonumuz</p>
+                                <h2 class="display-6 mb-0">Dinozor ve Fosil <span class="text-primary">Galerisi</span></h2>
+                            </div>
+                            <div class="col-lg-5 text-lg-end">
+                                <button onclick="navigateTo('journey')" class="btn btn-outline-primary py-2 px-4">
+                                    Fosil Yolculuğuna Çık <i class="fa-solid fa-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="dino-collection-grid" class="row g-4"></div>
+                    </div>
+                </div>
+
+                <!-- DUYURULAR / FIRSATLAR / KAMPANYALAR (EN AZ 5 DUYURU + MODAL + DAHA FAZLA) -->
+                <div class="container-xxl py-5 bg-light">
+                    <div class="container">
+                        <div class="row g-4 mb-5 align-items-end wow fadeInUp" data-wow-delay="0.1s">
+                            <div class="col-lg-7">
+                                <p class="fw-bold"><span class="text-primary me-2">#</span>Güncel Gelişmeler</p>
+                                <h2 class="display-6 mb-0">Duyurular, Fırsatlar ve <span class="text-primary">Kampanyalar</span></h2>
+                            </div>
+                            <div class="col-lg-5 text-lg-end">
+                                <button onclick="navigateTo('announcements')" class="btn btn-primary py-3 px-4">
+                                    Daha Fazla <i class="fa-solid fa-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="home-announcements-grid" class="row g-4"></div>
+                    </div>
+                </div>
+
+                <!-- ZOOFARI VISITING HOURS & CONTACT INFO BAND -->
+                <div class="container-xxl visiting-hours py-5 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="container py-4">
+                        <div class="row g-5">
+                            <div class="col-md-6">
+                                <h2 class="text-white mb-4">Ziyaret Saatleri</h2>
+                                <ul class="list-group list-group-flush rounded-3 overflow-hidden">
+                                    <li class="list-group-item"><span>Pazartesi</span><span class="text-danger fw-bold">Bakım &amp; Kapalı</span></li>
+                                    <li class="list-group-item"><span>Salı - Pazar</span><span>09:00 - 18:00</span></li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6 text-light">
+                                <h2 class="text-white mb-4">İletişim &amp; Rezervasyon</h2>
+                                <table class="table text-white-50 border-secondary">
+                                    <tbody>
+                                        <tr>
+                                            <td class="text-white fw-semibold">Merkez Adresi</td>
+                                            <td class="text-white">Kozluk Mah. Sekapark Sahil Yolu No:42, İzmit / Kocaeli</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-white fw-semibold">Bilet &amp; Okul Gezisi</td>
+                                            <td class="text-white">+90 (262) 321 45 67 — bilet@palaeopark.org.tr</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-white fw-semibold">Müşteri İlişkileri</td>
+                                            <td class="text-white">musteri.iliskileri@palaeopark.org.tr</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <button onclick="navigateTo('contact')" class="btn btn-primary px-4 py-2 mt-2">
+                                    Harita &amp; Öneri Formu <i class="fa-solid fa-location-dot ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 2: HAKKIMIZDA ==================== -->
+            <section id="view-about" class="page-view view-hidden">
+                <div class="page-header-banner text-white">
+                    <div class="container">
+                        <span class="text-primary fw-bold text-uppercase small">Kurumsal</span>
+                        <h1 class="display-5 text-white mt-2">Hakkımızda</h1>
+                        <p class="text-white-50 mb-0 col-lg-7">Anadolu'nun milyonlarca yıllık jeolojik mirasını bilim, teknoloji ve etkileşimli eğitimle buluşturuyoruz.</p>
+                    </div>
+                </div>
+                <div class="container-xxl py-5">
+                    <div class="container">
+                        <div class="row g-5 align-items-center">
+                            <div class="col-lg-6">
+                                <div class="about-photo-frame">
+                                    <img src="img/dino6.jpg" onerror="handleImgFallback(this, 'PalaeoPark')" alt="PalaeoPark Müze Salonu">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <p class="fw-bold"><span class="text-primary me-2">#</span>PalaeoPark Hikayesi</p>
+                                <h2 class="mb-4">Geçmişin İzlerini Geleceğin Bilim İnsanlarıyla Buluşturuyoruz</h2>
+                                <p class="lh-lg">
+                                    2018 yılında Kocaeli Sekapark sahil bölgesinde kurulan <strong>PalaeoPark Paleontoloji Keşif Merkezi</strong>, Tam etkileşimli doğa tarihi ve fosil araştırma kompleksidir. 18.000 m² kapalı sergi ve laboratuvar alanı ile 4.500 m² açık saha kazı simülasyon parkuruna sahibiz.
+                                </p>
+                                <p class="lh-lg">
+                                    Triyas, Jura ve Kretase dönemlerine ait orijinal fosillerin yanı sıra, 3D lazer tarama ile dijitalleştirilen koleksiyonlarımızı sanal gerçeklik (VR) teknolojisiyle ziyaretçilerimize sunuyoruz.
+                                </p>
+                                <div class="row g-3 pt-2">
+                                    <div class="col-sm-6"><div class="p-3 bg-light rounded-3 fw-semibold small text-dark"><i class="fa-solid fa-circle-check text-primary me-2"></i>Uluslararası Müzecilik Standartları</div></div>
+                                    <div class="col-sm-6"><div class="p-3 bg-light rounded-3 fw-semibold small text-dark"><i class="fa-solid fa-circle-check text-primary me-2"></i>Açık Erişimli 3D Fosil Arşivi</div></div>
+                                    <div class="col-sm-6"><div class="p-3 bg-light rounded-3 fw-semibold small text-dark"><i class="fa-solid fa-circle-check text-primary me-2"></i>Üniversite ve Araştırma Kurumu İş Birlikleri</div></div>
+                                    <div class="col-sm-6"><div class="p-3 bg-light rounded-3 fw-semibold small text-dark"><i class="fa-solid fa-circle-check text-primary me-2"></i>Engelsiz Erişilebilir Sergiler</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 3: MİSYON-VİZYON ==================== -->
+            <section id="view-mission" class="page-view view-hidden">
+                <div class="page-header-banner text-white">
+                    <div class="container">
+                        <span class="text-primary fw-bold text-uppercase small">Kurumsal Değerler</span>
+                        <h1 class="display-5 text-white mt-2">Misyonumuz ve Vizyonumuz</h1>
+                        <p class="text-white-50 mb-0 col-lg-7">Doğa tarihini koruma, araştırma ve toplumun her kesimine sevdirme hedeflerimiz.</p>
+                    </div>
+                </div>
+                <div class="container-xxl py-5">
+                    <div class="container">
+                        <div class="row g-4 mb-5">
+                            <div class="col-md-6">
+                                <div class="zoo-card p-4 p-lg-5 h-100">
+                                    <div class="bg-primary bg-opacity-10 text-primary rounded-3 d-inline-flex align-items-center justify-content-center mb-4" style="width:56px; height:56px;">
+                                        <i class="fa-solid fa-bullseye fs-3"></i>
+                                    </div>
+                                    <h3 class="mb-3">Misyonumuz</h3>
+                                    <p class="lh-lg mb-0">
+                                        Yer kabuğunda saklı fosil kayıtlarını uluslararası bilimsel etik ve koruma standartlarına uygun olarak gün yüzüne çıkarmak, dijitalleştirerek gelecek nesillere aktarmak ve özellikle çocuklar ile gençler için uygulamalı, ilham verici paleontoloji eğitim deneyimleri sunmaktır.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="bg-dark text-white rounded-4 p-4 p-lg-5 h-100 shadow">
+                                    <div class="bg-primary text-white rounded-3 d-inline-flex align-items-center justify-content-center mb-4" style="width:56px; height:56px;">
+                                        <i class="fa-solid fa-eye fs-3"></i>
+                                    </div>
+                                    <h3 class="text-white mb-3">Vizyonumuz</h3>
+                                    <p class="text-white-50 lh-lg mb-0">
+                                        Avrupa ve Orta Doğu’nun en kapsamlı dijital fosil arşivi ile etkileşimli paleontoloji keşif merkezi olmak; sanal gerçeklik, yapay zeka destekli tür sınıflandırma ve açık bilim yaklaşımıyla dünya çapında referans gösterilen bir araştırma kurumu haline gelmektir.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row g-4">
+                            <div class="col-md-4"><div class="p-4 bg-light rounded-4 h-100"><i class="fa-solid fa-flask text-primary fs-3 mb-3"></i><h5>Bilimsel Titizlik</h5><p class="small mb-0">Tüm sergilerimiz, atölyelerimiz ve yayınlarımız hakemli paleontolojik bulgulara dayanır.</p></div></div>
+                            <div class="col-md-4"><div class="p-4 bg-light rounded-4 h-100"><i class="fa-solid fa-seedling text-primary fs-3 mb-3"></i><h5>Jeo-Miras Koruma</h5><p class="small mb-0">Anadolu’nun doğal ve jeolojik mirasını koruma bilincini toplum geneline yayıyoruz.</p></div></div>
+                            <div class="col-md-4"><div class="p-4 bg-light rounded-4 h-100"><i class="fa-solid fa-vr-cardboard text-primary fs-3 mb-3"></i><h5>Yenilikçi Teknoloji</h5><p class="small mb-0">3D tarama, AR/VR ve etkileşimli sergileme teknolojileriyle öğrenmeyi kalıcı kılıyoruz.</p></div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 4: ÜRÜNLERİMİZ ==================== -->
+            <section id="view-products" class="page-view view-hidden">
+                <div class="page-header-banner text-white">
+                    <div class="container">
+                        <span class="text-primary fw-bold text-uppercase small">Mağaza &amp; Deneyimler</span>
+                        <h1 class="display-5 text-white mt-2">Ürünlerimiz ve Hizmetlerimiz</h1>
+                        <p class="text-white-50 mb-0 col-lg-7">Fosil kazı kitlerinden VR zaman yolculuğu biletlerine, uzman rehberli müze turlarından eğitim atölyelerine tüm deneyimlerimiz.</p>
+                    </div>
+                </div>
+                <div class="container-xxl py-5">
+                    <div class="container">
+                        <div id="product-category-filters" class="d-flex flex-wrap gap-2 mb-5"></div>
+                        <div id="products-grid" class="row g-4"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 5: ÜRÜN DETAY ==================== -->
+            <section id="view-product-detail" class="page-view view-hidden">
+                <div class="bg-light border-bottom py-3">
+                    <div class="container small">
+                        <a href="#home" onclick="event.preventDefault(); navigateTo('home')" class="text-decoration-none text-muted">Ana Sayfa</a>
+                        <i class="fa-solid fa-chevron-right mx-2 text-muted" style="font-size:10px;"></i>
+                        <a href="#products" onclick="event.preventDefault(); navigateTo('products', 'Tümü')" class="text-decoration-none text-muted">Ürünlerimiz</a>
+                        <i class="fa-solid fa-chevron-right mx-2 text-muted" style="font-size:10px;"></i>
+                        <span class="fw-bold text-dark">Ürün Detayı</span>
+                    </div>
+                </div>
+                <div class="container-xxl py-5">
+                    <div id="product-detail-container" class="container"></div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 6: BİRİMLERİMİZ ==================== -->
+            <section id="view-units" class="page-view view-hidden">
+                <div class="page-header-banner text-white">
+                    <div class="container">
+                        <span class="text-primary fw-bold text-uppercase small">Organizasyon</span>
+                        <h1 class="display-5 text-white mt-2">Birimlerimiz</h1>
+                        <p class="text-white-50 mb-0 col-lg-7">Sahadan laboratuvara, 3D taramadan çocuk keşif akademisine uzmanlaşmış araştırma birimlerimiz.</p>
+                    </div>
+                </div>
+                <div class="container-xxl py-5">
+                    <div class="container">
+                        <div class="d-flex flex-wrap gap-2 mb-5">
+                            <button onclick="filterUnits('all')" id="unit-tab-all" class="btn unit-tab">Tüm Birimler</button>
+                            <button onclick="filterUnits('restorasyon')" id="unit-tab-restorasyon" class="btn unit-tab">Fosil Restorasyon Laboratuvarı</button>
+                            <button onclick="filterUnits('dijital-3d')" id="unit-tab-dijital-3d" class="btn unit-tab">Dijital Arşiv ve 3D Tarama</button>
+                            <button onclick="filterUnits('cocuk-akademi')" id="unit-tab-cocuk-akademi" class="btn unit-tab">Çocuk Keşif Akademisi</button>
+                        </div>
+                        <div id="units-container" class="d-flex flex-column gap-4"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 7: FOSİL YOLCULUĞU (EĞİTİCİ MODÜL) ==================== -->
+            <section id="view-journey" class="page-view view-hidden">
+                <div class="page-header-banner text-white">
+                    <div class="container">
+                        <span class="text-primary fw-bold text-uppercase small">Etkileşimli Eğitim</span>
+                        <h1 class="display-5 text-white mt-2">Fosil Yolculuğu</h1>
+                        <p class="text-white-50 mb-0 col-lg-7">Bir canlının milyonlarca yıl boyunca nasıl taşlaşarak fosile dönüştüğünü, jeolojik çağları ve paleontologların kazı yöntemlerini adım adım öğrenin.</p>
+                    </div>
+                </div>
+                <div class="container-xxl py-5">
+                    <div class="container d-flex flex-column gap-5">
+                        <!-- 5 Aşamalı Fosilleşme Süreci -->
+                        <div>
+                            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                                <div>
+                                    <p class="fw-bold mb-1"><span class="text-primary me-2">#</span>Aşama Aşama Bilim</p>
+                                    <h2 class="mb-0">Bir Canlı Nasıl Fosilleşir?</h2>
+                                </div>
+                                <span id="journey-step-indicator" class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill">Aşama 1 / 5</span>
+                            </div>
+                            <div id="journey-stepper" class="row g-2 mb-4"></div>
+                            <div id="journey-stage-card" class="zoo-card shadow"></div>
+                        </div>
+
+                        <!-- Jeolojik Zaman Tüneli -->
+                        <div class="bg-light rounded-4 p-4 p-lg-5 border">
+                            <p class="fw-bold mb-1"><span class="text-primary me-2">#</span>Dünya Tarihi</p>
+                            <h2 class="mb-2">Jeolojik Zaman Tüneli</h2>
+                            <p class="small text-muted mb-4">Bir jeolojik döneme tıklayarak o çağın iklimini, baskın canlılarını ve Anadolu'daki izlerini inceleyin.</p>
+                            <div id="era-timeline-tabs" class="d-flex flex-wrap gap-2 mb-4"></div>
+                            <div id="era-timeline-detail" class="bg-white rounded-4 p-4 border"></div>
+                        </div>
+
+                        <!-- Mini Bilgi Testi -->
+<div id="journey-quiz-section" class="bg-white border border-2 border-primary rounded-4 p-4 p-lg-5 shadow-sm">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 border-bottom pb-3 mb-4">
+        <div>
+            <p class="text-primary fw-bold small text-uppercase mb-1"># Kendini Test Et</p>
+            <h3 class="text-dark mb-0">Genç Paleontolog Bilgi Testi</h3>
+        </div>
+        <button onclick="resetJourneyQuiz()" class="btn btn-outline-primary btn-sm rounded-3">
+                                    <i class="fa-solid fa-rotate-right me-1"></i> Testi Sıfırla
+                                </button>
+                            </div>
+                            <div id="journey-quiz-container" class="d-flex flex-column gap-3"></div>
+                            <div id="journey-quiz-result" class="alert alert-success mt-4 mb-0 d-none"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 8: SAYILARLA PALAEOPARK (CHART.JS) ==================== -->
+            <section id="view-stats" class="page-view view-hidden">
+                <div class="page-header-banner text-white">
+                    <div class="container">
+                        <span class="text-primary fw-bold text-uppercase small">İstatistiksel Veriler</span>
+                        <h1 class="display-5 text-white mt-2">Sayılarla PalaeoPark</h1>
+                        <p class="text-white-50 mb-0 col-lg-7">Jeolojik dönemlere göre fosil koleksiyonumuz, yıllık ziyaretçi artışımız ve aylık saha kazı performansımızın güncel istatistiksel grafikleri.</p>
+                    </div>
+                </div>
+                <div class="container-xxl py-5">
+                    <div class="container">
+                        <div class="row g-4 mb-5">
+                            <div class="col-6 col-lg-3">
+                                <div class="zoo-card p-4">
+                                    <small class="text-muted fw-bold text-uppercase">Toplam Fosil Arşivi</small>
+                                    <h2 id="stat-kpi-fossils" class="my-2">1.480</h2>
+                                    <small class="text-primary fw-semibold"><i class="fa-solid fa-arrow-trend-up me-1"></i>+%14 (2026)</small>
+                                </div>
+                            </div>
+                            <div class="col-6 col-lg-3">
+                                <div class="zoo-card p-4">
+                                    <small class="text-muted fw-bold text-uppercase">Yıllık Ziyaretçi</small>
+                                    <h2 id="stat-kpi-visitors" class="my-2">84.500</h2>
+                                    <small class="text-primary fw-semibold"><i class="fa-solid fa-arrow-trend-up me-1"></i>+%22 (2026)</small>
+                                </div>
+                            </div>
+                            <div class="col-6 col-lg-3">
+                                <div class="zoo-card p-4">
+                                    <small class="text-muted fw-bold text-uppercase">3D Dijital Model</small>
+                                    <h2 class="my-2">620</h2>
+                                    <small class="text-primary fw-semibold">Açık Erişimli</small>
+                                </div>
+                            </div>
+                            <div class="col-6 col-lg-3">
+                                <div class="zoo-card p-4">
+                                    <small class="text-muted fw-bold text-uppercase">Okul &amp; Atölye Grubu</small>
+                                    <h2 class="my-2">340</h2>
+                                    <small class="text-primary fw-semibold">42 Farklı İl</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-4">
+                            <div class="col-lg-5">
+                                <div class="zoo-card p-4 h-100">
+                                    <h5 class="mb-1">Jeolojik Dönemlere Göre Fosil Dağılımı</h5>
+                                    <p class="small text-muted mb-4">Koleksiyondaki kataloglanmış örneklerin dönem bazlı oranları</p>
+                                    <div class="chart-box"><canvas id="chart-era-doughnut"></canvas></div>
+                                </div>
+                            </div>
+                            <div class="col-lg-7">
+                                <div class="zoo-card p-4 h-100">
+                                    <h5 class="mb-1">Yıllara Göre Ziyaretçi Artışı</h5>
+                                    <p class="small text-muted mb-4">2022 - 2026 dönemi merkez ziyaretçi gelişimi</p>
+                                    <div class="chart-box"><canvas id="chart-visitors-bar"></canvas></div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="zoo-card p-4">
+                                    <h5 class="mb-1">Aylık Fosil Kazı &amp; Restorasyon Performansı (2026)</h5>
+                                    <p class="small text-muted mb-4">Sahadan çıkarılan ve laboratuvarda restorasyonu tamamlanan örnek sayıları</p>
+                                    <div class="chart-box"><canvas id="chart-excavation-line"></canvas></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 9: TÜM DUYURULAR ==================== -->
+            <section id="view-announcements" class="page-view view-hidden">
+                <div class="page-header-banner text-white">
+                    <div class="container">
+                        <span class="text-primary fw-bold text-uppercase small">Arşiv</span>
+                        <h1 class="display-5 text-white mt-2">Tüm Duyurular ve Kampanyalar</h1>
+                        <p class="text-white-50 mb-0 col-lg-7">Tüm duyuru, etkinlik ve fırsatlarımız. Detaylar ve belgeler için duyuruya tıklayabilirsiniz.</p>
+                    </div>
+                </div>
+                <div class="container-xxl py-5">
+                    <div class="container">
+                        <div class="row g-3 align-items-center justify-content-between mb-4">
+                            <div class="col-md-5">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                                    <input type="text" id="ann-search-input" oninput="renderAllAnnouncements()" class="form-control" placeholder="Duyurularda ara...">
+                                </div>
+                            </div>
+                            <div class="col-md-auto">
+                                <span id="ann-total-badge" class="small fw-semibold text-muted"></span>
+                            </div>
+                        </div>
+                        <div id="all-announcements-list" class="d-flex flex-column gap-3"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 10: İLETİŞİM ==================== -->
+            <section id="view-contact" class="page-view view-hidden">
+                <div class="page-header-banner text-white">
+                    <div class="container">
+                        <span class="text-primary fw-bold text-uppercase small">Bize Ulaşın</span>
+                        <h1 class="display-5 text-white mt-2">İletişim, Konum ve Şikayet / Öneri</h1>
+                        <p class="text-white-50 mb-0 col-lg-7">Ziyaret planlaması, okul gezileri, öneri ve şikayetleriniz için müşteri ilişkileri ekibimize doğrudan ulaşabilirsiniz.</p>
+                    </div>
+                </div>
+                <div class="container-xxl py-5">
+                    <div class="container">
+                        <div class="row g-4 mb-5">
+                            <div class="col-md-4">
+                                <div class="p-4 bg-light rounded-4 h-100 d-flex gap-3">
+                                    <div class="bg-primary text-white rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width:48px; height:48px;"><i class="fa-solid fa-location-dot fs-5"></i></div>
+                                    <div>
+                                        <h6 class="mb-1">Adresimiz</h6>
+                                        <p class="small mb-0">Kozluk Mah. Sekapark Sahil Yolu No:42, İzmit / Kocaeli</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-4 bg-light rounded-4 h-100 d-flex gap-3">
+                                    <div class="bg-primary text-white rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width:48px; height:48px;"><i class="fa-solid fa-phone fs-5"></i></div>
+                                    <div>
+                                        <h6 class="mb-1">Telefon</h6>
+                                        <p class="small mb-0">+90 (262) 321 45 67<br>+90 (262) 321 45 68 (Grup)</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-4 bg-light rounded-4 h-100 d-flex gap-3">
+                                    <div class="bg-primary text-white rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width:48px; height:48px;"><i class="fa-solid fa-envelope fs-5"></i></div>
+                                    <div>
+                                        <h6 class="mb-1">Müşteri İlişkileri</h6>
+                                        <p class="small mb-0">musteri.iliskileri@palaeopark.org.tr<br>bilgi@palaeopark.org.tr</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-4">
+                            <!-- Şikayet ve Öneri Formu -->
+                            <div class="col-lg-6">
+                                <div class="zoo-card p-4 p-lg-5 h-100">
+                                    <small class="text-primary fw-bold text-uppercase">Müşteri İlişkileri</small>
+                                    <h3 class="mb-2">Şikayet ve Öneri Formu</h3>
+                                    <p class="small text-muted mb-4">Form doldurulduğunda istemci taraflı yönlendirme mantığıyla müşteri ilişkileri temsilcisi (<code>musteri.iliskileri@palaeopark.org.tr</code>) ekranına ve yönetici paneli gelen kutusuna aktarılır.</p>
+                                    <form id="contact-form" onsubmit="handleContactSubmit(event)">
+                                        <div class="row g-3">
+                                            <div class="col-sm-6">
+                                                <label class="form-label small fw-bold text-dark" for="contact-name">Adınız Soyadınız *</label>
+                                                <input type="text" id="contact-name" class="form-control rounded-3" required placeholder="Örn: Ahmet Yılmaz">
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <label class="form-label small fw-bold text-dark" for="contact-email">E-Posta Adresiniz *</label>
+                                                <input type="email" id="contact-email" class="form-control rounded-3" required placeholder="ornek@eposta.com">
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label small fw-bold text-dark" for="contact-subject">Başlık *</label>
+                                                <input type="text" id="contact-subject" class="form-control rounded-3" required placeholder="Örn: Okul gezisi hakkında öneri">
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label small fw-bold text-dark" for="contact-message">İçerik / Mesajınız *</label>
+                                                <textarea id="contact-message" rows="5" class="form-control rounded-3" required placeholder="Şikayet, öneri veya talebinizi yazabilirsiniz..."></textarea>
+                                            </div>
+                                            <div class="col-12 d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2">
+                                                <small class="text-muted"><i class="fa-solid fa-paper-plane text-primary me-1"></i>Alıcı: musteri.iliskileri@palaeopark.org.tr</small>
+                                                <button type="submit" class="btn btn-primary px-4 py-2">
+                                                    <i class="fa-solid fa-paper-plane me-2"></i>Gönder
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- Google Haritalar (Sekapark, İzmit / Kocaeli) -->
+                            <div class="col-lg-6">
+                                <div class="zoo-card overflow-hidden h-100 d-flex flex-column" style="min-height: 440px;">
+                                    <div class="bg-dark text-white px-4 py-3 d-flex justify-content-between align-items-center small">
+                                        <span class="fw-bold"><i class="fa-solid fa-map-location-dot text-primary me-2"></i>PalaeoPark Konumu (Google Haritalar)</span>
+                                        <span class="text-white-50">Sekapark / İzmit</span>
+                                    </div>
+                                    <iframe
+                                        title="PalaeoPark Sekapark İzmit Konumu"
+                                        class="w-100 flex-grow-1 border-0"
+                                        style="min-height: 380px;"
+                                        loading="lazy"
+                                        referrerpolicy="no-referrer-when-downgrade"
+                                        src="https://maps.google.com/maps?q=40.7615,29.9085%20(PalaeoPark%20Paleontoloji%20Ke%C5%9Fif%20Merkezi)&t=&z=15&ie=UTF8&iwloc=&output=embed">
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ==================== ZOOFARI FOOTER START ==================== -->
+        <footer class="container-fluid footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
+            <div class="container py-4">
+                <div class="row g-5">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class="bg-primary text-white rounded-3 d-flex align-items-center justify-content-center" style="width:38px; height:38px;">
+                                <i class="fa-solid fa-bone" style="transform: rotate(-45deg);"></i>
+                            </div>
+                            <h4 class="text-white mb-0">Palaeo<span class="text-primary">Park</span></h4>
+                        </div>
+                        <p class="small lh-lg">
+                            Milyonlarca yıl öncesinin doğa tarihini modern sergileme, 3D dijital arşiv ve uygulamalı kazı atölyeleriyle geleceğe taşıyan paleontoloji keşif merkezi.
+                        </p>
+                        <div class="d-flex gap-2 pt-2">
+                            <a class="btn-social" href="https://www.facebook.com/palaeopark" target="_blank" rel="noopener noreferrer" title="Facebook (@palaeopark)"><i class="fab fa-facebook-f"></i></a>
+                            <a class="btn-social" href="https://www.instagram.com/palaeopark" target="_blank" rel="noopener noreferrer" title="Instagram (@palaeopark)"><i class="fab fa-instagram"></i></a>
+                            <a class="btn-social" href="https://x.com/palaeopark" target="_blank" rel="noopener noreferrer" title="X (@palaeopark)"><i class="fab fa-x-twitter"></i></a>
+                            <a class="btn-social" href="https://www.youtube.com/@palaeopark" target="_blank" rel="noopener noreferrer" title="YouTube (@palaeopark)"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+                        <h5 class="text-white mb-4">Hızlı Bağlantılar</h5>
+                        <button class="btn btn-link" onclick="navigateTo('about')"><i class="fa-solid fa-angle-right text-primary me-2"></i>Hakkımızda</button>
+                        <button class="btn btn-link" onclick="navigateTo('mission')"><i class="fa-solid fa-angle-right text-primary me-2"></i>Misyon-Vizyon</button>
+                        <button class="btn btn-link" onclick="navigateTo('products', 'Tümü')"><i class="fa-solid fa-angle-right text-primary me-2"></i>Ürünlerimiz</button>
+                        <button class="btn btn-link" onclick="navigateTo('journey')"><i class="fa-solid fa-angle-right text-primary me-2"></i>Fosil Yolculuğu</button>
+                        <button class="btn btn-link" onclick="navigateTo('stats')"><i class="fa-solid fa-angle-right text-primary me-2"></i>Sayılarla PalaeoPark</button>
+                        <button class="btn btn-link" onclick="navigateTo('announcements')"><i class="fa-solid fa-angle-right text-primary me-2"></i>Tüm Duyurular</button>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="text-white mb-4">Birimlerimiz</h5>
+                        <button class="btn btn-link" onclick="navigateTo('units', 'restorasyon')"><i class="fa-solid fa-angle-right text-primary me-2"></i>Fosil Restorasyon Lab</button>
+                        <button class="btn btn-link" onclick="navigateTo('units', 'dijital-3d')"><i class="fa-solid fa-angle-right text-primary me-2"></i>Dijital Arşiv ve 3D Tarama</button>
+                        <button class="btn btn-link" onclick="navigateTo('units', 'cocuk-akademi')"><i class="fa-solid fa-angle-right text-primary me-2"></i>Çocuk Keşif Akademisi</button>
+                        <button class="btn btn-link" onclick="navigateTo('contact')"><i class="fa-solid fa-angle-right text-primary me-2"></i>İletişim &amp; Harita</button>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="text-white mb-4">İletişim Bilgileri</h5>
+                        <p class="small mb-2"><i class="fa fa-map-marker-alt text-primary me-2"></i>Kozluk Mah. Sekapark Sahil Yolu No:42, İzmit / Kocaeli</p>
+                        <p class="small mb-2"><i class="fa fa-phone-alt text-primary me-2"></i>+90 (262) 321 45 67</p>
+                        <p class="small mb-2"><i class="fa fa-envelope text-primary me-2"></i>iletisim@palaeopark.org.tr</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container border-top border-secondary py-4 mt-3">
+                <div class="row g-3 align-items-center small">
+                    <div class="col-md-4 text-center text-md-start">
+                        &copy; 2026 PalaeoPark. Tüm hakları saklıdır.
+                    </div>
+                    <div class="col-md-8 text-center text-md-end">
+    Tasarım: <strong class="text-primary">Yağmur Cengiz</strong><br>
+    <!--/*** Bu şablon, HTML Codex kredi bağlantısı korunduğu sürece ücretsizdir (CC BY 4.0). ***/-->
+    <span class="text-white-50" style="font-size: 12px;">Şablon: <a class="border-bottom text-white-50" href="https://htmlcodex.com" target="_blank" rel="noopener noreferrer">HTML Codex</a> • <a class="border-bottom text-white-50" href="https://themewagon.com" target="_blank" rel="noopener noreferrer">ThemeWagon</a></span>
+</div>
+                </div>
+            </div>
+        </footer>
+        <!-- ZOOFARI FOOTER END -->
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- ARKA YÜZ: YÖNETİCİ PANELİ (CLIENT-SIDE CMS + LOCALSTORAGE)             -->
+    <!-- ====================================================================== -->
+    <div id="admin-shell" class="view-hidden bg-light min-vh-100">
+        <div class="container-fluid p-0">
+            <div class="row g-0 min-vh-100">
+                <!-- Sidebar -->
+                <aside class="col-lg-3 col-xl-2 admin-sidebar d-flex flex-column justify-content-between p-3">
+                    <div>
+                        <div class="d-flex align-items-center gap-2 pb-3 mb-3 border-bottom border-secondary">
+                            <div class="bg-primary text-white rounded-3 d-flex align-items-center justify-content-center" style="width:38px; height:38px;">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold text-white lh-1">PalaeoPark CMS</div>
+                                <small class="text-white-50" style="font-size:11px;">Yönetici Paneli</small>
+                            </div>
+                        </div>
+                        <div class="d-flex flex-column gap-1">
+                            <button onclick="switchAdminTab('announcements')" id="admin-nav-announcements" class="admin-nav-btn active">
+                                <i class="fa-solid fa-bullhorn me-2"></i>Duyuru Yönetimi
+                            </button>
+                            <button onclick="switchAdminTab('products')" id="admin-nav-products" class="admin-nav-btn">
+                                <i class="fa-solid fa-box-open me-2"></i>Ürün / Hizmet Yönetimi
+                            </button>
+                            <button onclick="switchAdminTab('stats')" id="admin-nav-stats" class="admin-nav-btn">
+                                <i class="fa-solid fa-chart-pie me-2"></i>İstatistik Yönetimi
+                            </button>
+                            <button onclick="switchAdminTab('messages')" id="admin-nav-messages" class="admin-nav-btn d-flex justify-content-between align-items-center">
+                                <span><i class="fa-solid fa-inbox me-2"></i>Şikayet &amp; Öneri</span>
+                                <span id="admin-msg-badge" class="badge bg-primary rounded-pill">0</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-top border-secondary d-flex flex-column gap-2">
+                        <button onclick="resetAllDataToDefault()" class="btn btn-outline-warning btn-sm rounded-3">
+                            <i class="fa-solid fa-rotate-left me-1"></i> Varsayılan Verileri Yükle
+                        </button>
+                        <button onclick="returnToPublicSite()" class="btn btn-outline-light btn-sm rounded-3">
+                            <i class="fa-solid fa-globe me-1"></i> Ön Yüze Dön
+                        </button>
+                        <button onclick="logoutAdmin()" class="btn btn-danger btn-sm rounded-3">
+                            <i class="fa-solid fa-right-from-bracket me-1"></i> Çıkış Yap
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Admin Main Area -->
+                <div class="col-lg-9 col-xl-10 p-4 p-lg-5">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3 mb-4 border-bottom">
+                        <div>
+                            <h3 id="admin-page-title" class="mb-1">Duyuru Yönetimi</h3>
+                            <small class="text-muted">Tüm değişiklikler tarayıcı belleğine (localStorage) kaydedilir ve ön yüze anında yansır.</small>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button onclick="returnToPublicSite()" class="btn btn-dark btn-sm px-3">Ön Yüze Dön</button>
+                            <button onclick="logoutAdmin()" class="btn btn-danger btn-sm px-3">Çıkış Yap</button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 1: DUYURU YÖNETİMİ -->
+                    <div id="admin-tab-announcements" class="admin-tab">
+                        <div class="zoo-card p-4 mb-4">
+                            <h5 class="mb-3"><i class="fa-solid fa-circle-plus text-primary me-2"></i>Yeni Duyuru / Kampanya Ekle</h5>
+                            <form id="admin-ann-form" onsubmit="handleAddAnnouncement(event)">
+                                <div class="row g-3">
+                                    <div class="col-md-8">
+                                        <label class="form-label small fw-bold" for="admin-ann-title">Duyuru Başlığı *</label>
+                                        <input type="text" id="admin-ann-title" class="form-control" required placeholder="Örn: Yaz Dönemi Fosil Kazı Kampı Kayıtları Açıldı">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label small fw-bold" for="admin-ann-cat">Kategori *</label>
+                                        <select id="admin-ann-cat" class="form-select">
+                                            <option value="Duyuru">Duyuru</option>
+                                            <option value="Kampanya">Kampanya</option>
+                                            <option value="Etkinlik">Etkinlik</option>
+                                            <option value="Fırsat">Fırsat</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label small fw-bold" for="admin-ann-content">Duyuru İçeriği *</label>
+                                        <textarea id="admin-ann-content" rows="3" class="form-control" required placeholder="Duyurunun ayrıntılı içeriğini yazınız..."></textarea>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label small fw-bold"><i class="fa-solid fa-file-pdf text-danger me-1"></i>PDF Belgesi</label>
+                                        <input type="file" id="admin-ann-pdf" accept=".pdf" class="form-control form-control-sm">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label small fw-bold"><i class="fa-solid fa-file-word text-primary me-1"></i>Word Belgesi (.doc/.docx)</label>
+                                        <input type="file" id="admin-ann-word" accept=".doc,.docx" class="form-control form-control-sm">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label small fw-bold"><i class="fa-solid fa-image text-success me-1"></i>Kapak Görseli</label>
+                                        <input type="file" id="admin-ann-img" accept="image/*" class="form-control form-control-sm">
+                                    </div>
+                                    <div class="col-12 d-flex flex-wrap justify-content-between align-items-center gap-3 pt-2">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <label class="small fw-bold mb-0" for="admin-ann-date">Yayın Tarihi:</label>
+                                            <input type="date" id="admin-ann-date" class="form-control form-control-sm" style="width:auto;" required>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary px-4">
+                                            <i class="fa-solid fa-floppy-disk me-2"></i>Duyuruyu Yayınla
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="zoo-card overflow-hidden">
+                            <div class="p-3 bg-light border-bottom d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0 fw-bold">Yayındaki Duyurular</h6>
+                                <small id="admin-ann-count" class="text-muted"></small>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0 small">
+                                    <thead class="table-light">
+                                        <tr><th>Tarih</th><th>Başlık</th><th>Kategori</th><th>Ekler</th><th class="text-end">İşlem</th></tr>
+                                    </thead>
+                                    <tbody id="admin-ann-table"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: ÜRÜN / HİZMET YÖNETİMİ -->
+                    <div id="admin-tab-products" class="admin-tab view-hidden">
+                        <div class="zoo-card p-4 mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 id="admin-prod-form-title" class="mb-0"><i class="fa-solid fa-cube text-primary me-2"></i>Yeni Ürün / Hizmet Ekle</h5>
+                                <button id="admin-prod-cancel-edit" onclick="cancelEditProduct()" class="btn btn-outline-secondary btn-sm d-none">Düzenlemeyi İptal Et</button>
+                            </div>
+                            <form id="admin-prod-form" onsubmit="handleSaveProduct(event)">
+                                <input type="hidden" id="admin-prod-edit-id" value="">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label small fw-bold" for="admin-prod-name">Ürün / Hizmet Adı *</label>
+                                        <input type="text" id="admin-prod-name" class="form-control" required placeholder="Örn: Velociraptor Kazı Seti">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label small fw-bold" for="admin-prod-cat">Kategori *</label>
+                                        <select id="admin-prod-cat" class="form-select">
+                                            <option value="Fosil Kazı Kiti">Fosil Kazı Kiti</option>
+                                            <option value="VR Zaman Yolculuğu Bileti">VR Zaman Yolculuğu Bileti</option>
+                                            <option value="Rehberli Müze Turu">Rehberli Müze Turu</option>
+                                            <option value="Paleontoloji Eğitim Atölyesi">Paleontoloji Eğitim Atölyesi</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label small fw-bold" for="admin-prod-price">Ücret (TL) *</label>
+                                        <input type="number" id="admin-prod-price" class="form-control" required min="50" placeholder="950">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold" for="admin-prod-specs">Özellikler (Virgülle ayırın)</label>
+                                        <input type="text" id="admin-prod-specs" class="form-control" placeholder="1:1 Ölçek, Sertifikalı Reçine, Eğitim Kitapçığı">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold" for="admin-prod-img">Görsel URL (Opsiyonel)</label>
+                                        <input type="text" id="admin-prod-img" class="form-control" placeholder="img/dino1.jpg veya https://...">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label small fw-bold" for="admin-prod-desc">Detaylı Açıklama *</label>
+                                        <textarea id="admin-prod-desc" rows="2" class="form-control" required placeholder="Ürün veya hizmet açıklaması..."></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" id="admin-prod-submit-btn" class="btn btn-primary px-4">
+                                            <i class="fa-solid fa-plus me-2"></i>Ürünü Kaydet
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="zoo-card overflow-hidden">
+                            <div class="p-3 bg-light border-bottom"><h6 class="mb-0 fw-bold">Katalogdaki Ürün ve Hizmetler</h6></div>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0 small">
+                                    <thead class="table-light">
+                                        <tr><th>Ürün Adı</th><th>Kategori</th><th>Fiyat</th><th class="text-end">İşlem</th></tr>
+                                    </thead>
+                                    <tbody id="admin-prod-table"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: İSTATİSTİK YÖNETİMİ -->
+                    <div id="admin-tab-stats" class="admin-tab view-hidden">
+                        <div class="zoo-card p-4" style="max-width: 680px;">
+                            <h5 class="mb-2"><i class="fa-solid fa-sliders text-primary me-2"></i>"Sayılarla PalaeoPark" Verilerini Güncelle</h5>
+                            <p class="small text-muted mb-4">Buradan güncellediğiniz sayılar hem ana sayfa sayaçlarına hem de Chart.js grafiklerine anında yansır.</p>
+                            <form onsubmit="handleUpdateStats(event)" class="row g-3">
+                                <div class="col-sm-6">
+                                    <label class="form-label small fw-bold" for="admin-stat-fossils">Sergilenen Fosil Örneği</label>
+                                    <input type="number" id="admin-stat-fossils" class="form-control">
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="form-label small fw-bold" for="admin-stat-visitors">Yıllık Ziyaretçi Sayısı</label>
+                                    <input type="number" id="admin-stat-visitors" class="form-control">
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="form-label small fw-bold" for="admin-stat-digs">Aktif Kazı Sahası</label>
+                                    <input type="number" id="admin-stat-digs" class="form-control">
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="form-label small fw-bold" for="admin-stat-experts">Uzman Paleontolog</label>
+                                    <input type="number" id="admin-stat-experts" class="form-control">
+                                </div>
+                                <div class="col-12 pt-2">
+                                    <button type="submit" class="btn btn-primary px-4">
+                                        <i class="fa-solid fa-arrows-rotate me-2"></i>İstatistikleri ve Grafikleri Güncelle
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: ŞİKAYET & ÖNERİ KUTUSU -->
+                    <div id="admin-tab-messages" class="admin-tab view-hidden">
+                        <div class="zoo-card overflow-hidden">
+                            <div class="p-3 bg-light border-bottom">
+                                <h6 class="mb-0 fw-bold">Müşteri İlişkileri — Gelen Şikayet ve Öneriler</h6>
+                                <small class="text-muted">İletişim sayfasındaki formdan gönderilen tüm mesajlar burada listelenir.</small>
+                            </div>
+                            <div id="admin-messages-list" class="list-group list-group-flush"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ZOOFARI JAVASCRIPT LIBRARIES (CDN + YEREL UYUMLU) ==================== -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>window.jQuery || document.write('<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"><\/script>');</script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <!-- Zoofari yerel klasör kütüphaneleri (zoofari.zip içine konulduğunda otomatik desteklenir) -->
+    <script src="lib/wow/wow.min.js" onerror="void(0)"></script>
+
+    <!-- ==================== PALAEOPARK UYGULAMA MANTIĞI ==================== -->
+    <script>
+        /* Yeni Pexels görsellerinin eski localStorage önbelleğini yenilemesi için sürüm anahtarı v2 */
+        const STORAGE_KEY = 'palaeopark_zoofari_cms_v2';
+
+        const DEFAULT_DATA = {
+            products: [
+                {
+                    id: 1,
+                    name: 'T-Rex Profesyonel Fosil Kazı Kiti',
+                    category: 'Fosil Kazı Kiti',
+                    price: 1250,
+                    badge: 'En Çok Tercih Edilen',
+                    shortDesc: '1:15 ölçekli T-Rex kafatası ve iskelet bloğu, çelik keski, ahşap tokmak ve Türkçe paleontoloji rehberi.',
+                    fullDesc: 'PalaeoPark paleontologları tarafından geliştirilen T-Rex Profesyonel Fosil Kazı Kiti, kayaç matrisi içine gömülü yüksek çözünürlüklü fosil parçalarını içerir. Ahşap çekiç, metal keski, fırça, büyüteç ve 32 sayfalık Kretase Dönemi rehber kitapçığı ile evde gerçek bir kazı deneyimi sunar.',
+                    image: 'img/dino1.jpg',
+                    specs: ['1:15 Ölçekli 28 Parça T-Rex İskeleti', 'Çelik Uçlu Keski & Ahşap Tokmak', 'Koruyucu Gözlük & Fırça Seti', '32 Sayfa Türkçe Paleontoloji Rehberi', '8+ Yaş ve Yetişkinler İçin Uygun']
+                },
+                {
+                    id: 2,
+                    name: 'VR Zaman Yolculuğu Bileti (Jura & Kretase)',
+                    category: 'VR Zaman Yolculuğu Bileti',
+                    price: 540,
+                    badge: 'Yeni Teknoloji',
+                    shortDesc: '360° sanal gerçeklik gözlükleriyle 68 milyon yıl öncesine giderek Brachiosaurus ve T-Rex sürülerinin arasında yürüyün.',
+                    fullDesc: 'PalaeoPark VR Deneyim Salonu’nda yüksek çözünürlüklü 4K sanal gerçeklik başlıkları ve hareketli platform eşliğinde Mezozoik döneme yolculuk yapın. Paleontologlarımızın bilimsel verileriyle modellenen dinozor ekosistemini birebir deneyimleyin.',
+                    image: 'img/dino5.jpg',
+                    specs: ['45 Dakikalık 360° 4K VR Deneyimi', 'Jura ve Kretase Dönemi 2 Farklı Senaryo', 'Türkçe & İngilizce Bilimsel Seslendirme', 'Ana Müze Sergisi Girişi Dahil', 'Hatıra AR Dinozor Fotoğrafı']
+                },
+                {
+                    id: 3,
+                    name: 'VIP Rehberli Müze & Restorasyon Turu',
+                    category: 'Rehberli Müze Turu',
+                    price: 890,
+                    badge: 'Hafta Sonu Özel',
+                    shortDesc: 'Uzman paleontolog eşliğinde Triceratops ve T-Rex galerileri ile kapalı restorasyon laboratuvarı gezisi.',
+                    fullDesc: 'Standart müze ziyaretinin ötesine geçin! Rehberli Müze Turu ile normal ziyarete kapalı olan Fosil Restorasyon Laboratuvarına girin, mikro-pnömatik temizleme süreçlerini yakından inceleyin ve 90 dakikalık saha simülasyon parkurunda kendi fosilinizi çıkarın.',
+                    image: 'img/dino2.jpg',
+                    specs: ['3 Saatlik Uzman Paleontolog Rehberliği', 'Restorasyon Laboratuvarına Özel Giriş', '90 Dakika Uygulamalı Kazı Parkuru', 'Kişiye Özel Katılım Sertifikası', 'Müze Kafe İkramı Dahil']
+                },
+                {
+                    id: 4,
+                    name: 'Genç Paleontolog Eğitim Atölyesi',
+                    category: 'Paleontoloji Eğitim Atölyesi',
+                    price: 480,
+                    badge: 'Okul & Çocuk',
+                    shortDesc: '7-14 yaş grubu için mikroskop altında fosil inceleme, alçı kalıp dökümü ve Stegosaurus anatomi atölyesi.',
+                    fullDesc: 'Çocuk Keşif Akademisi eğitmenleri tarafından yürütülen uygulamalı atölyede öğrenciler jeolojik katmanları, fosilleşme süreçlerini ve Anadolu fosil yataklarını eğlenerek öğrenir.',
+                    image: 'img/dino7.jpg',
+                    specs: ['2 Saatlik Uygulamalı Atölye Programı', 'Kendi Alçı Fosil Kalıbını Eve Götürme', 'Stereo Mikroskop İnceleme Oturumu', 'Genç Kaşif Rozeti ve Sertifika']
+                },
+                {
+                    id: 5,
+                    name: 'Ammonit & Trilobit Başlangıç Kazı Kiti',
+                    category: 'Fosil Kazı Kiti',
+                    price: 620,
+                    badge: 'Öğrenci Dostu',
+                    shortDesc: 'Tetis Okyanusu denizel fosil dünyasına giriş için özel hazırlanmış 5 farklı omurgasız fosil bloğu.',
+                    fullDesc: 'Triyas ve Jura denizlerinde yaşamış Ammonit, Trilobit ve Brakiyopod fosillerini keşfetmek isteyen genç araştırmacılar için tasarlandı.',
+                    image: 'img/dino8.jpg',
+                    specs: ['5 Adet Farklı Denizel Fosil Örneği', 'Güvenli Çocuk Kazı Aletleri', 'Jeolojik Zaman Cetveli Posteri']
+                },
+                {
+                    id: 6,
+                    name: 'Üniversite & Akademik Saha Seminer Atölyesi',
+                    category: 'Paleontoloji Eğitim Atölyesi',
+                    price: 720,
+                    badge: 'Akademik',
+                    shortDesc: '3D lazer fosil tarama, fotogrametri ve omurgalı paleontolojisi uygulamalı sertifika programı.',
+                    fullDesc: 'Dijital Arşiv ve 3D Tarama Birimi laboratuvarında gerçekleştirilen bu atölye, lisans ve lisansüstü öğrencilere modern dijital paleontoloji yöntemlerini öğretir.',
+                    image: 'img/dino3.jpg',
+                    specs: ['3D Lazer Tarayıcı Uygulamalı Eğitim', 'Dijital Fosil Modelleme Dosyaları', 'Akademik Katılım Belgesi']
+                }
+            ],
+            announcements: [
+                {
+                    id: 101,
+                    title: '2026 Kış Dönemi Çocuk Paleontolog Atölyesi Kayıtları Başladı!',
+                    date: '2026-11-26',
+                    category: 'Etkinlik',
+                    image: 'img/dino7.jpg',
+                    content: '7-14 yaş arası genç bilim meraklıları için hazırlanan Kış Dönemi Çocuk Paleontolog Atölyesi kayıtları açıldı! 4 hafta sürecek programda çocuklar gerçek kazı tekniklerini öğrenecek, mikroskop altında fosil inceleyecek ve kendi alçı fosil kalıplarını üretecekler.\n\nKontenjan her grup için 20 öğrenci ile sınırlıdır. Erken kayıt yaptıran ailelerimize %20 indirim uygulanmaktadır.',
+                    files: [
+                        { name: 'Kis_Atolyesi_Programi_2026.pdf', type: 'pdf' },
+                        { name: 'Veli_Izin_ve_Kayit_Formu.docx', type: 'word' }
+                    ]
+                },
+                {
+                    id: 102,
+                    title: 'Anadolu Kretase T-Rex & Deniz Sürüngeni Sergisi Ziyarete Açıldı',
+                    date: '2026-11-18',
+                    category: 'Duyuru',
+                    image: 'img/dino1.jpg',
+                    content: 'Kocaeli ve Batı Karadeniz havzasında yürütülen 3 yıllık saha araştırmalarının ardından gün yüzüne çıkarılan 70 milyon yıllık deniz sürüngeni (Mosasaur) fosilleri ile yeni T-Rex iskelet modelimiz Mezozoik Galeri’de ziyarete açıldı.\n\nSergi boyunca her cumartesi saat 14:00’te baş araştırmacımız Prof. Dr. Kerem Aksoy tarafından ücretsiz söyleşi düzenlenecektir.',
+                    files: [{ name: 'Kretase_Sergi_Katalogu.pdf', type: 'pdf' }]
+                },
+                {
+                    id: 103,
+                    title: 'Üniversite Öğrencilerine Hafta İçi %50 Giriş İndirimi Kampanyası',
+                    date: '2026-11-10',
+                    category: 'Kampanya',
+                    image: 'img/dino2.jpg',
+                    content: '2026-2027 Akademik Yılı boyunca öğrenci kimliğini ibraz eden tüm üniversite öğrencileri Salı, Çarşamba, Perşembe ve Cuma günleri PalaeoPark ana sergisine ve VR Zaman Yolculuğu Salonu’na %50 indirimli giriş yapabilir.',
+                    files: [{ name: 'Ogrenci_Kampanya_Kosullari.docx', type: 'word' }]
+                },
+                {
+                    id: 104,
+                    title: 'Ulusal Paleontoloji ve Jeo-Miras Sempozyumu Bildiri Çağrısı',
+                    date: '2026-10-29',
+                    category: 'Duyuru',
+                    image: 'img/dino6.jpg',
+                    content: 'PalaeoPark ve üniversite iş birliğiyle 15-17 Ocak 2027 tarihlerinde düzenlenecek olan 4. Ulusal Paleontoloji ve Jeo-Miras Sempozyumu için özet bildiri gönderimleri başlamıştır.',
+                    files: [
+                        { name: 'Sempozyum_Bildiri_Sablonu.docx', type: 'word' },
+                        { name: 'Sempozyum_Takvimi.pdf', type: 'pdf' }
+                    ]
+                },
+                {
+                    id: 105,
+                    title: 'Aile Paketi Fırsatı: 4 Kişilik Bilet Alana Fosil Kazı Kiti Hediye',
+                    date: '2026-10-15',
+                    category: 'Fırsat',
+                    image: 'img/dino9.jpg',
+                    content: 'Hafta sonunu bilimle dolu bir aile gezisine dönüştürün! Gişeden veya online olarak 4 kişilik Aile Keşif Paketi satın alan tüm ziyaretçilerimize 620 TL değerindeki Ammonit Başlangıç Kazı Seti hediye ediyoruz.',
+                    files: [{ name: 'Aile_Paketi_Brosur.pdf', type: 'pdf' }]
+                },
+                {
+                    id: 106,
+                    title: 'Yeni 3D Lazer Tarayıcı Laboratuvarımız Hizmete Girdi',
+                    date: '2026-09-22',
+                    category: 'Duyuru',
+                    image: 'img/dino3.jpg',
+                    content: 'Dijital Arşiv ve 3D Tarama Birimimize kazandırılan yüksek hassasiyetli optik lazer tarayıcı sayesinde kırılgan dinozor fosilleri temas edilmeden dijital ortama aktarılacak.',
+                    files: [{ name: 'Teknik_Altyapi_Raporu.pdf', type: 'pdf' }]
+                }
+            ],
+            stats: {
+                fossils: 1480,
+                visitors: 84500,
+                digs: 12,
+                experts: 38,
+                eraData: [320, 490, 410, 260],
+                yearlyVisitors: [38000, 49500, 61000, 72800, 84500],
+                monthlyExcavation: [18, 22, 29, 34, 41, 48, 52, 46, 39, 33, 28, 35],
+                monthlyRestored: [14, 19, 25, 30, 36, 40, 45, 44, 37, 31, 26, 32]
+            },
+            messages: [
+                {
+                    id: 1,
+                    name: 'Zeynep Kaya',
+                    email: 'zeynep.kaya@example.com',
+                    subject: 'İlkokul 4. Sınıf Grup Gezisi Talebi',
+                    message: 'Merhaba, İzmit Merkez İlkokulu olarak 45 öğrencimizle Aralık ayında rehberli müze turu ve kazı atölyesi planlamak istiyoruz. Bilgi alabilir miyiz?',
+                    date: '27.11.2026 14:22'
+                },
+                {
+                    id: 2,
+                    name: 'Burak Şahin',
+                    email: 'burak.sahin@example.com',
+                    subject: 'VR Salonu Hakkında Teşekkür',
+                    message: 'Hafta sonu ailece geldik, VR Zaman Yolculuğu deneyimi gerçekten olağanüstüydü. Rehberlerin ilgisi için çok teşekkür ederiz.',
+                    date: '24.11.2026 11:05'
+                }
+            ]
+        };
+
+        const STATIC_CONTENT = {
+            dinoCollection: [
+                { name: 'Tyrannosaurus Rex', era: 'Geç Kretase (68-66 MYÖ)', badge: 'Kretase', length: '12.3 Metre • 8.4 Ton', location: 'Mezozoik Devler Salonu — A1', image: 'img/dino1.jpg' },
+                { name: 'Brachiosaurus (Sauropod)', era: 'Geç Jura (154-150 MYÖ)', badge: 'Jura', length: '23 Metre • 13m Yükseklik', location: 'Ana Atrium — Devler Galerisi', image: 'img/dino2.jpg' },
+                { name: 'Triceratops Horridus', era: 'Geç Kretase (68-66 MYÖ)', badge: 'Kretase', length: '9 Metre • 2.5m Kafatası', location: 'Mezozoik Devler Salonu — B2', image: 'img/dino10.jpg' },
+                { name: 'Stegosaurus Stenops', era: 'Geç Jura (155-150 MYÖ)', badge: 'Jura', length: '9 Metre • 17 Sırt Plakası', location: 'Jura Yaşam Koridoru — C1', image: 'img/dino11.jpg' },
+                { name: 'Archaeopteryx & Tüylü Fosil', era: 'Geç Jura - Kretase (150 MYÖ)', badge: 'Jura', length: '50 cm • Taşlaşmış Kanat İzi', location: 'Tüylü Dinozorlar Vitrini — D3', image: 'img/dino9.jpg' },
+                { name: 'Dev Ammonit & Kayaç Fosili', era: 'Triyas - Jura (210-165 MYÖ)', badge: 'Triyas', length: '85 cm Çap • Mineralize Kabuk', location: 'Anadolu Denizel Fosiller Salonu', image: 'img/dino8.jpg' }
+            ],
+            units: [
+                {
+                    id: 'restorasyon',
+                    title: 'Fosil Restorasyon Laboratuvarı',
+                    badge: 'Laboratuvar & Koruma',
+                    lead: 'Uzm. Paleontolog Mert Özdemir',
+                    icon: 'fa-microscope',
+                    image: 'img/dino3.jpg',
+                    desc: 'Sahadan gelen kayaç bloklarındaki dinozor ve denizel fosilleri mikro-pnömatik hava kalemleri, stereo mikroskoplar ve kimyasal stabilizatörlerle milimetrik hassasiyetle temizler ve sergilemeye hazır hale getirir.',
+                    highlights: ['Ziyaretçilere açık cam duvarlı izleme alanı', 'Mikro-pnömatik hassas kayaç ayrıştırma', 'Uluslararası müze koruma standartları']
+                },
+                {
+                    id: 'dijital-3d',
+                    title: 'Dijital Arşiv ve 3D Tarama',
+                    badge: 'Teknoloji & Modelleme',
+                    lead: 'Dr. Öğr. Üyesi Selin Karahan',
+                    icon: 'fa-cubes',
+                    image: 'img/dino5.jpg',
+                    desc: 'Nadir ve kırılgan fosilleri temassız optik lazer tarayıcılar ve fotogrametri sistemleriyle dijitalleştirir. Elde edilen 3D modeller hem akademik araştırmalara hem de VR Zaman Yolculuğu sahnelerine temel oluşturur.',
+                    highlights: ['0.05 mm hassasiyetli lazer tarama', 'Açık erişimli dijital fosil kütüphanesi', 'Dokunsal 3D baskı eğitim replikaları']
+                },
+                {
+                    id: 'cocuk-akademi',
+                    title: 'Çocuk Keşif Akademisi',
+                    badge: 'Bilim İletişimi & Eğitim',
+                    lead: 'Eğitim Koordinatörü Elif Demir',
+                    icon: 'fa-children',
+                    image: 'img/dino7.jpg',
+                    desc: 'İlkokuldan liseye kadar her yaş grubuna yönelik uygulamalı fosil kazı simülasyonları, dinozor anatomi atölyeleri ve hafta sonu aile bilim günleri tasarlar.',
+                    highlights: ['Yıllık 300+ okul grubu ağırlama kapasitesi', '4.500 m² açık simülasyon kazı parkuru', 'Müfredat uyumlu STEM paleontoloji modülleri']
+                }
+            ],
+            journeyStages: [
+                { step: 1, title: 'Yaşam ve Ölüm (Nehir & Delta Kıyısı)', time: '0. Gün', depth: 'Yüzey (0 m)', term: 'Biyosfer & Ölüm Sonrası Süreç', image: 'img/dino1.jpg', desc: 'Fosilleşme nadir bir doğa olayıdır. Bir dinozor veya deniz canlısı öldüğünde, kalıntılarının yok edilmemesi için su kenarı, bataklık veya deniz tabanı gibi tortul birikiminin hızlı olduğu bir alana düşmesi gerekir.', fact: 'Dünya tarihinde yaşamış tüm canlı türlerinin yalnızca %1’inden daha azı fosil kayıtlarına geçebilmiştir.' },
+                { step: 2, title: 'Hızlı Gömülme ve Tortullaşma', time: '100 - 10.000 Yıl', depth: '5 - 30 Metre', term: 'Sedimantasyon (Çökelme)', image: 'img/dino8.jpg', desc: 'Yumuşak dokular zamanla çözünürken sert kemikler, dişler ve kabuklar kum, kil ve çamur katmanlarının altında hızla örtülür. Oksijensiz kalan bu ortam çürümeyi durdurur ve iskeletin bütünlüğünü korur.', fact: 'Volkanik kül yağmurları veya ani sel taşkınları, dünyanın en eksiksiz dinozor iskeletlerinin korunmasını sağlamıştır.' },
+                { step: 3, title: 'Permineralizasyon (Taşlaşma)', time: '10 - 65 Milyon Yıl', depth: '300 - 1.500 Metre', term: 'Permineralizasyon & Diyajenez', image: 'img/dino11.jpg', desc: 'Üst üste binen tortul katmanların basıncıyla yer altı suları kemiklerin mikroskobik gözeneklerine sızar. Suyun taşıdığı kalsit, silika ve demir mineralleri zamanla organik kemik dokusunun yerini alarak onu kayaya dönüştürür.', fact: 'Müzede gördüğünüz bir T-Rex kemiği artık gerçek kemik değil, birebir kemik yapısını kopyalamış ağır bir mineral kayadır.' },
+                { step: 4, title: 'Tektonik Yükselme ve Erozyon', time: '66 Milyon Yıl Sonra', depth: 'Yüzeye Yakın (1 - 5 m)', term: 'Stratigrafi & Erozyon', image: 'img/dino12.jpg', desc: 'Milyonlarca yıl sonra yer kabuğundaki tektonik hareketler derinlerdeki fosilli kayaç katmanlarını yukarı iter. Rüzgar, yağmur ve akarsular üstteki katmanları aşındırarak fosilin küçük bir ucunu yüzeye çıkarır.', fact: 'Paleontologlar rastgele kazı yapmaz; önce jeolojik haritalarla doğru çağın tortul kayaçlarını (stratigrafi) tespit ederler.' },
+                { step: 5, title: 'Bilimsel Kazı, Restorasyon ve Sergi', time: 'Günümüz (PalaeoPark)', depth: 'Restorasyon Lab', term: 'Alçı Ceket & 3D Tarama', image: 'img/dino2.jpg', desc: 'Sahada keşfedilen fosil, zarar görmemesi için alçı ceketle sarılarak PalaeoPark Fosil Restorasyon Laboratuvarına getirilir. Mikro-pnömatik aletlerle temizlenir, 3D lazerle taranır ve ziyaretçilerle buluşur.', fact: 'Tek bir büyük dinozor iskeletinin sahadan çıkarılıp laboratuvarda temizlenmesi 1 ila 3 yıl arasında sürebilir.' }
+            ],
+            geologicalEras: [
+                { name: 'Paleozoik', span: '541 - 252 Milyon Yıl Önce', climate: 'Sığ sıcak denizler, sonlara doğru Pangea süper kıtasının oluşumu', creatures: 'Trilobitler, ilk zırhlı balıklar, dev eğrelti otları ve ilk amfibiler', anatolia: 'Zonguldak ve Bartın havzasındaki zengin taşkömürü yatakları bu dönemin dev bataklık ormanlarından kalmadır.', highlight: 'Kambriyen Patlaması ile kompleks yaşamın denizlerde hızla çeşitlenmesi.' },
+                { name: 'Triyas', span: '252 - 201 Milyon Yıl Önce', climate: 'Kurak ve sıcak kıtasal iklim, buzulların bulunmadığı kutuplar', creatures: 'İlk dinozorlar (Coelophysis), ilk memeliler ve denizel ammonitler', anatolia: 'Kocaeli (Gebze-Hereke) bölgesi, dünya paleontolojisinde Triyas ammonit fosilleri açısından referans saha kabul edilir.', highlight: 'Dinozorların dünya sahnesine ilk kez çıkışı ve Pangea’nın parçalanmaya başlaması.' },
+                { name: 'Jura', span: '201 - 145 Milyon Yıl Önce', climate: 'Nemli, ılık ve gür kozalaklı ormanlarla kaplı tropikal ekosistem', creatures: 'Brachiosaurus, Stegosaurus, Diplodocus ve ilk tüylü kuş benzeri dinozorlar (Archaeopteryx)', anatolia: 'Tetis Okyanusu’nun derinleşmesiyle Anadolu’nun büyük bölümü zengin denizel kireçtaşı tabakalarıyla örtüldü.', highlight: 'Dev uzun boyunlu otçul dinozorların (Sauropod) altın çağı.' },
+                { name: 'Kretase', span: '145 - 66 Milyon Yıl Önce', climate: 'Yüksek deniz seviyeleri, ilk çiçekli bitkilerin yayılışı', creatures: 'Tyrannosaurus Rex, Triceratops, Velociraptor ve dev deniz sürüngenleri (Mosasaur)', anatolia: 'Kastamonu Devrekani’de bulunan 70 milyon yıllık Mosasaur fosili, Anadolu’nun Kretase denizlerinin en önemli kanıtıdır.', highlight: '66 milyon yıl önce Chicxulub göktaşı çarpmasıyla kuş dışı dinozorların soyunun tükenmesi.' },
+                { name: 'Senozoik', span: '66 Milyon Yıl Önce - Günümüz', climate: 'Başlangıçta sıcak, ardından buzul çağlarıyla şekillenen modern iklim', creatures: 'Dev memeliler, mamutlar, kılıç dişli kaplanlar ve modern ekosistem', anatolia: 'Anadolu karasının yükselmesiyle Çankırı, Sinap ve Denizli gibi bölgelerde zengin memeli fosil yatakları oluştu.', highlight: 'Memelilerin çeşitlenmesi ve günümüz doğa tarihinin şekillenmesi.' }
+            ],
+            journeyQuiz: [
+    { id: 'q1', question: '1. Kemiklerin gözeneklerine yer altı sularıyla minerallerin sızarak kemiği taşa dönüştürmesi sürecine ne ad verilir?', options: ['Fotosentez', 'Permineralizasyon', 'Buharlaşma'], correct: 1, explanation: 'Permineralizasyon sayesinde kemik dokusu milyonlarca yıl içinde mineral kayaya dönüşerek korunur.' },
+    { id: 'q2', question: '2. Tyrannosaurus Rex ve Triceratops gibi ikonik dinozorlar hangi jeolojik dönemde yaşamıştır?', options: ['Paleozoik Dönem', 'Kretase Dönemi', 'Senozoik Dönem'], correct: 1, explanation: 'T-Rex ve Triceratops, 68-66 milyon yıl önce Geç Kretase döneminde yaşamıştır.' },
+    { id: 'q3', question: '3. Kocaeli (Gebze-Hereke) bölgesi hangi döneme ait denizel fosilleriyle dünya çapında tanınır?', options: ['Triyas Ammonitleri', 'Buzul Çağı Mamutları', 'Kambriyen Balıkları'], correct: 0, explanation: 'Kocaeli yarımadası, Triyas dönemine ait zengin ammonit fosil tabakalarıyla uluslararası literatürde yer alır.' }
+]
+        };
+
+        /* ==================== LOCALSTORAGE VERİ YÖNETİMİ ==================== */
+        function loadPersistedData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+                const parsed = JSON.parse(raw);
+                return {
+                    products: Array.isArray(parsed.products) && parsed.products.length >= 3 ? parsed.products : DEFAULT_DATA.products,
+                    announcements: Array.isArray(parsed.announcements) ? parsed.announcements : DEFAULT_DATA.announcements,
+                    stats: parsed.stats ? { ...DEFAULT_DATA.stats, ...parsed.stats } : DEFAULT_DATA.stats,
+                    messages: Array.isArray(parsed.messages) ? parsed.messages : DEFAULT_DATA.messages
+                };
+            } catch (err) {
+                return JSON.parse(JSON.stringify(DEFAULT_DATA));
+            }
+        }
+
+        function savePersistedData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    products: state.products,
+                    announcements: state.announcements,
+                    stats: state.stats,
+                    messages: state.messages
+                }));
+            } catch (err) {
+                console.warn('localStorage kayıt uyarısı:', err);
+            }
+        }
+
+        function resetAllDataToDefault() {
+            const fresh = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            state.products = fresh.products;
+            state.announcements = fresh.announcements;
+            state.stats = fresh.stats;
+            state.messages = fresh.messages;
+            savePersistedData();
+            renderAdminTables();
+            updateCounters();
+            showToast('Tüm veriler varsayılan başlangıç durumuna sıfırlandı.', 'info');
+        }
+
+        const loaded = loadPersistedData();
+        const state = {
+            currentView: 'home',
+            activeCategory: 'Tümü',
+            activeUnit: 'all',
+            charts: {},
+            isAdminAuthenticated: false,
+            journeyStep: 0,
+            activeEraIndex: 3,
+            quizAnswers: {},
+            products: loaded.products,
+            announcements: loaded.announcements,
+            stats: loaded.stats,
+            messages: loaded.messages
+        };
+
+        /* ==================== YARDIMCI FONKSİYONLAR ==================== */
+        function formatDateTR(isoStr) {
+            try {
+                const d = new Date(isoStr);
+                if (isNaN(d)) return isoStr;
+                return d.toLocaleDateString('tr-TR', { day: '2-digit', month: 'long', year: 'numeric' });
+            } catch { return isoStr; }
+        }
+
+        function formatPriceTL(val) {
+            return Number(val).toLocaleString('tr-TR') + ' ₺';
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const icon = type === 'error' ? 'fa-triangle-exclamation text-danger' : type === 'info' ? 'fa-circle-info text-info' : 'fa-circle-check text-primary';
+            toast.className = `custom-toast ${type === 'error' ? 'toast-error' : type === 'info' ? 'toast-info' : ''}`;
+            toast.innerHTML = `<i class="fa-solid ${icon} fs-5"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        function closeMobileNav() {
+            const nav = document.getElementById('navbarCollapse');
+            if (nav && nav.classList.contains('show')) {
+                const bsCollapse = bootstrap.Collapse.getInstance(nav) || new bootstrap.Collapse(nav, { toggle: false });
+                bsCollapse.hide();
+            }
+        }
+
+        /* ==================== SAYFA GEÇİŞLERİ (SPA) ==================== */
+        function navigateTo(view, param = null) {
+            state.currentView = view;
+            document.querySelectorAll('.page-view').forEach(sec => sec.classList.add('view-hidden'));
+            const target = document.getElementById('view-' + view);
+            if (target) target.classList.remove('view-hidden');
+
+            document.querySelectorAll('.navbar .nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.nav === view || (view === 'product-detail' && link.dataset.nav === 'products')) {
+                    link.classList.add('active');
+                }
+            });
+
+            if (view === 'home') {
+                renderHeroOwlCarousel();
+                renderDinoGallery();
+                renderHomeAnnouncements();
+                updateCounters();
+            } else if (view === 'products') {
+                state.activeCategory = param || 'Tümü';
+                renderProductsPage();
+            } else if (view === 'product-detail' && param) {
+                renderProductDetail(param);
+            } else if (view === 'units') {
+                state.activeUnit = param || 'all';
+                renderUnitsPage();
+            } else if (view === 'journey') {
+                renderJourneyPage();
+            } else if (view === 'stats') {
+                updateCounters();
+                setTimeout(renderCharts, 80);
+            } else if (view === 'announcements') {
+                renderAllAnnouncements();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ==================== ZOOFARI OWL CAROUSEL (OTOMATİK & TIKLANABİLİR SLIDER) ==================== */
+        function renderHeroOwlCarousel() {
+            const container = document.getElementById('hero-owl-carousel');
+            if (!container) return;
+
+            if (window.jQuery && jQuery(container).hasClass('owl-loaded')) {
+                jQuery(container).trigger('destroy.owl.carousel');
+                jQuery(container).removeClass('owl-loaded owl-drag');
+            }
+
+            const slides = state.products.slice(0, 3);
+            container.innerHTML = slides.map(item => `
+                <div class="hero-slide-card" role="link" tabindex="0" onkeydown="if(event.key==='Enter')navigateTo('product-detail', ${item.id})" onclick="navigateTo('product-detail', ${item.id})">
+                    <img src="${item.image}" onerror="handleImgFallback(this, '${item.name}')" alt="${item.name}">
+                    <div class="hero-slide-overlay">
+                        <span class="badge bg-primary align-self-start rounded-pill px-3 py-2 mb-2">${item.badge} • ${item.category}</span>
+                        <h3 class="text-white mb-2">${item.name}</h3>
+                        <p class="text-white-50 small mb-3" style="max-width:520px;">${item.shortDesc}</p>
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="btn btn-primary btn-sm px-3 py-2">Ürünü İncele <i class="fa-solid fa-arrow-right ms-1"></i></span>
+                            <span class="fw-bold text-primary fs-5">${formatPriceTL(item.price)}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            if (window.jQuery && typeof jQuery.fn.owlCarousel === 'function') {
+                jQuery(container).owlCarousel({
+                    autoplay: true,
+                    autoplayTimeout: 4500,
+                    autoplayHoverPause: true,
+                    smartSpeed: 900,
+                    items: 1,
+                    dots: true,
+                    loop: true,
+                    nav: true,
+                    navText: [
+                        '<i class="bi bi-chevron-left"></i>',
+                        '<i class="bi bi-chevron-right"></i>'
+                    ]
+                });
+                setTimeout(() => jQuery(container).trigger('refresh.owl.carousel'), 120);
+} else {
+                let idx = 0;
+                const cards = container.querySelectorAll('.hero-slide-card');
+                container.style.display = 'block';
+                cards.forEach((c, i) => c.style.display = i === 0 ? 'block' : 'none');
+                setInterval(() => {
+                    if (state.currentView !== 'home' || cards.length === 0) return;
+                    cards[idx].style.display = 'none';
+                    idx = (idx + 1) % cards.length;
+                    cards[idx].style.display = 'block';
+                }, 4500);
+            }
+        }
+
+        /* ==================== DİNOZOR KOLEKSİYONU ==================== */
+        function renderDinoGallery() {
+            const grid = document.getElementById('dino-collection-grid');
+            if (!grid) return;
+            grid.innerHTML = STATIC_CONTENT.dinoCollection.map((dino, idx) => `
+                <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="${(idx % 3) * 0.15 + 0.1}s">
+                    <div class="animal-item shadow-sm">
+                        <img src="${dino.image}" onerror="handleImgFallback(this, '${dino.name}')" alt="${dino.name}">
+                        <span class="badge bg-primary position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill">${dino.badge} Dönemi</span>
+                        <div class="animal-text">
+                            <small class="text-primary fw-bold text-uppercase">${dino.era}</small>
+                            <h5 class="text-white mb-1">${dino.name}</h5>
+                            <small class="text-white-50"><i class="fa-solid fa-ruler-horizontal text-primary me-1"></i>${dino.length}</small>
+                            <small class="text-white-50 mt-1"><i class="fa-solid fa-location-dot text-primary me-1"></i>${dino.location}</small>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* ==================== DUYURULAR & MODAL ==================== */
+        function getSortedAnnouncements() {
+            return [...state.announcements].sort((a, b) => new Date(b.date) - new Date(a.date));
+        }
+
+        function renderHomeAnnouncements() {
+            const list = getSortedAnnouncements().slice(0, 5);
+            const grid = document.getElementById('home-announcements-grid');
+            if (!grid) return;
+            grid.innerHTML = list.map((ann, idx) => `
+                <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="${(idx % 3) * 0.1 + 0.1}s">
+                    <div class="zoo-card h-100 d-flex flex-column" style="cursor:pointer;" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openAnnouncementModal(${ann.id})" onclick="openAnnouncementModal(${ann.id})">
+                        <div class="position-relative" style="height:190px; overflow:hidden; background:#282F34;">
+                            <img src="${ann.image}" onerror="handleImgFallback(this, '${ann.category}')" alt="${ann.title}" class="w-100 h-100" style="object-fit:cover;">
+                            <span class="badge bg-primary position-absolute top-0 start-0 m-3 rounded-pill px-3 py-2">${ann.category}</span>
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between">
+                            <div>
+                                <small class="text-muted d-block mb-2"><i class="fa-regular fa-calendar text-primary me-1"></i>${formatDateTR(ann.date)}</small>
+                                <h5 class="mb-2">${ann.title}</h5>
+                                <p class="small text-muted mb-3">${ann.content.slice(0, 105)}...</p>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center border-top pt-3 small">
+                                <span class="text-muted">${ann.files.length > 0 ? `<i class="fa-solid fa-paperclip text-primary me-1"></i>${ann.files.length} Ekli Dosya` : 'Ayrıntılı Bilgi'}</span>
+                                <span class="text-primary fw-bold">Oku <i class="fa-solid fa-angle-right"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderAllAnnouncements() {
+            const q = (document.getElementById('ann-search-input')?.value || '').toLowerCase();
+            const sorted = getSortedAnnouncements().filter(a =>
+                a.title.toLowerCase().includes(q) || a.content.toLowerCase().includes(q) || a.category.toLowerCase().includes(q)
+            );
+            document.getElementById('ann-total-badge').textContent = `Toplam ${sorted.length} Duyuru (En Yeniden En Eskiye)`;
+            const listEl = document.getElementById('all-announcements-list');
+
+            if (sorted.length === 0) {
+                listEl.innerHTML = `<div class="alert alert-light border text-center">Aramanızla eşleşen duyuru bulunamadı.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = sorted.map(ann => `
+                <div class="zoo-card p-3 p-md-4" style="cursor:pointer;" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openAnnouncementModal(${ann.id})" onclick="openAnnouncementModal(${ann.id})">
+                    <div class="row g-3 align-items-center">
+                        <div class="col-md-3">
+                            <img src="${ann.image}" onerror="handleImgFallback(this, '${ann.category}')" alt="${ann.title}" class="w-100 rounded-3" style="height:130px; object-fit:cover;">
+                        </div>
+                        <div class="col-md-7">
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                                <span class="badge bg-primary rounded-pill">${ann.category}</span>
+                                <small class="text-muted"><i class="fa-regular fa-calendar text-primary me-1"></i>${formatDateTR(ann.date)}</small>
+                                ${ann.files.length > 0 ? `<span class="badge bg-light text-dark border"><i class="fa-solid fa-paperclip text-primary me-1"></i>${ann.files.length} Belge</span>` : ''}
+                            </div>
+                            <h5 class="mb-2">${ann.title}</h5>
+                            <p class="small text-muted mb-0">${ann.content.slice(0, 160)}...</p>
+                        </div>
+                        <div class="col-md-2 text-md-end">
+                            <span class="btn btn-outline-primary btn-sm">Ayrıntılar <i class="fa-solid fa-up-right-from-square ms-1"></i></span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openAnnouncementModal(id) {
+            const ann = state.announcements.find(a => a.id === id);
+            if (!ann) return;
+
+            document.getElementById('modal-ann-category').textContent = ann.category;
+            document.getElementById('modal-ann-date').innerHTML = `<i class="fa-regular fa-calendar text-primary me-1"></i>${formatDateTR(ann.date)}`;
+            document.getElementById('modal-ann-title').textContent = ann.title;
+            document.getElementById('modal-ann-content').textContent = ann.content;
+
+            const imgEl = document.getElementById('modal-ann-img');
+            delete imgEl.dataset.fallbackApplied;
+            imgEl.src = ann.image;
+            imgEl.onerror = function () { handleImgFallback(this, ann.category); };
+
+            const filesSec = document.getElementById('modal-ann-files-section');
+            const filesWrap = document.getElementById('modal-ann-files');
+            if (ann.files && ann.files.length > 0) {
+                filesSec.classList.remove('d-none');
+                filesWrap.innerHTML = ann.files.map(f => {
+                    const icon = f.type === 'pdf' ? 'fa-file-pdf text-danger' : f.type === 'word' ? 'fa-file-word text-primary' : 'fa-file-image text-success';
+                    return `<button type="button" onclick="showToast('${f.name} indiriliyor (demo)...', 'info')" class="btn btn-light border btn-sm d-inline-flex align-items-center gap-2"><i class="fa-solid ${icon}"></i><span>${f.name}</span><i class="fa-solid fa-download text-muted"></i></button>`;
+                }).join('');
+            } else {
+                filesSec.classList.add('d-none');
+            }
+
+            const modal = new bootstrap.Modal(document.getElementById('announcementModal'));
+            modal.show();
+        }
+
+        /* ==================== ÜRÜNLER & DETAY ==================== */
+        function renderProductsPage() {
+            const categories = ['Tümü', 'Fosil Kazı Kiti', 'VR Zaman Yolculuğu Bileti', 'Rehberli Müze Turu', 'Paleontoloji Eğitim Atölyesi'];
+            document.getElementById('product-category-filters').innerHTML = categories.map(cat => `
+                <button onclick="state.activeCategory='${cat}'; renderProductsPage()" class="btn ${state.activeCategory === cat ? 'btn-primary' : 'btn-light border'} px-3 py-2 small fw-semibold">${cat}</button>
+            `).join('');
+
+            const filtered = state.activeCategory === 'Tümü' ? state.products : state.products.filter(p => p.category === state.activeCategory);
+            document.getElementById('products-grid').innerHTML = filtered.map(p => `
+                <div class="col-md-6 col-lg-4">
+                    <div class="zoo-card h-100 d-flex flex-column" style="cursor:pointer;" role="button" tabindex="0" onkeydown="if(event.key==='Enter')navigateTo('product-detail', ${p.id})" onclick="navigateTo('product-detail', ${p.id})">
+                        <div class="position-relative" style="height:220px; overflow:hidden; background:#282F34;">
+                            <img src="${p.image}" onerror="handleImgFallback(this, '${p.name}')" alt="${p.name}" class="w-100 h-100" style="object-fit:cover;">
+                            <span class="badge bg-dark bg-opacity-75 position-absolute top-0 start-0 m-3 rounded-pill px-3 py-2">${p.category}</span>
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between">
+                            <div>
+                                <h5 class="mb-2">${p.name}</h5>
+                                <p class="small text-muted mb-3">${p.shortDesc}</p>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center border-top pt-3">
+                                <span class="fs-5 fw-bold text-primary">${formatPriceTL(p.price)}</span>
+                                <span class="btn btn-outline-primary btn-sm">İncele</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderProductDetail(id) {
+            const p = state.products.find(item => item.id === Number(id));
+            if (!p) return navigateTo('products', 'Tümü');
+
+            document.getElementById('product-detail-container').innerHTML = `
+                <div class="row g-5 align-items-start">
+                    <div class="col-lg-6">
+                        <div class="rounded-4 overflow-hidden shadow mb-3 bg-dark" style="height:400px;">
+                            <img src="${p.image}" onerror="handleImgFallback(this, '${p.name}')" alt="${p.name}" class="w-100 h-100" style="object-fit:cover;">
+                        </div>
+                        <div class="row g-2 text-center small fw-semibold">
+                            <div class="col-4"><div class="p-3 bg-light rounded-3"><i class="fa-solid fa-certificate text-primary d-block fs-5 mb-1"></i>Bilimsel Sertifikalı</div></div>
+                            <div class="col-4"><div class="p-3 bg-light rounded-3"><i class="fa-solid fa-truck-fast text-primary d-block fs-5 mb-1"></i>Hızlı Teslimat</div></div>
+                            <div class="col-4"><div class="p-3 bg-light rounded-3"><i class="fa-solid fa-headset text-primary d-block fs-5 mb-1"></i>Uzman Desteği</div></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill mb-3">${p.category} • ${p.badge}</span>
+                        <h1 class="mb-3">${p.name}</h1>
+                        <div class="d-flex align-items-baseline gap-2 mb-4">
+                            <span class="display-6 fw-bold text-primary">${formatPriceTL(p.price)}</span>
+                            <small class="text-muted">KDV Dahil</small>
+                        </div>
+                        <p class="lh-lg mb-4">${p.fullDesc}</p>
+                        <div class="bg-light rounded-4 p-4 border mb-4">
+                            <h6 class="text-uppercase fw-bold small mb-3">Teknik Özellikler &amp; Paket İçeriği</h6>
+                            <ul class="list-unstyled mb-0 d-flex flex-column gap-2 small">
+                                ${p.specs.map(s => `<li><i class="fa-solid fa-check text-primary me-2"></i>${s}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="d-flex flex-wrap gap-3">
+                            <button onclick="showToast('${p.name} için rezervasyon/sipariş talebiniz oluşturuldu!', 'success')" class="btn btn-primary py-3 px-4 flex-grow-1">
+                                <i class="fa-solid fa-bag-shopping me-2"></i>Rezervasyon / Sipariş Oluştur
+                            </button>
+                            <button onclick="navigateTo('contact')" class="btn btn-dark py-3 px-4">Bilgi Al</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* ==================== BİRİMLERİMİZ ==================== */
+        function filterUnits(unitId) {
+            state.activeUnit = unitId;
+            renderUnitsPage();
+        }
+
+        function renderUnitsPage() {
+            document.querySelectorAll('.unit-tab').forEach(btn => {
+                btn.className = 'btn btn-light border unit-tab';
+            });
+            const active = document.getElementById('unit-tab-' + state.activeUnit);
+            if (active) active.className = 'btn btn-primary unit-tab';
+
+            const list = state.activeUnit === 'all' ? STATIC_CONTENT.units : STATIC_CONTENT.units.filter(u => u.id === state.activeUnit);
+            document.getElementById('units-container').innerHTML = list.map(u => `
+                <div class="zoo-card overflow-hidden">
+                    <div class="row g-0">
+                        <div class="col-lg-5 bg-dark">
+                            <img src="${u.image}" onerror="handleImgFallback(this, '${u.title}')" alt="${u.title}" class="w-100 h-100" style="min-height:260px; object-fit:cover;">
+                        </div>
+                        <div class="col-lg-7 p-4 p-lg-5 d-flex flex-column justify-content-center">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <i class="fa-solid ${u.icon} text-primary fs-5"></i>
+                                <small class="text-primary fw-bold text-uppercase">${u.badge}</small>
+                            </div>
+                            <h3 class="mb-2">${u.title}</h3>
+                            <small class="text-muted fw-semibold mb-3 d-block"><i class="fa-solid fa-user-tie text-primary me-1"></i>Birim Sorumlusu: ${u.lead}</small>
+                            <p class="small lh-lg mb-4">${u.desc}</p>
+                            <div class="row g-2">
+                                ${u.highlights.map(h => `<div class="col-sm-4"><div class="p-2 bg-light rounded-3 small fw-semibold text-dark h-100"><i class="fa-solid fa-circle-check text-primary me-1"></i>${h}</div></div>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* ==================== FOSİL YOLCULUĞU ==================== */
+        function renderJourneyPage() {
+            renderJourneyStage();
+            renderEraTimeline();
+            renderJourneyQuiz();
+        }
+
+        function setJourneyStep(idx) {
+            state.journeyStep = Math.max(0, Math.min(STATIC_CONTENT.journeyStages.length - 1, idx));
+            renderJourneyStage();
+        }
+
+        function renderJourneyStage() {
+            const stages = STATIC_CONTENT.journeyStages;
+            const current = stages[state.journeyStep];
+            document.getElementById('journey-step-indicator').textContent = `Aşama ${current.step} / ${stages.length}`;
+
+            document.getElementById('journey-stepper').innerHTML = stages.map((st, idx) => `
+                <div class="col-6 col-md">
+                    <button onclick="setJourneyStep(${idx})" class="btn w-100 text-start p-3 rounded-3 h-100 ${idx === state.journeyStep ? 'btn-primary shadow-sm' : 'btn-light border'}">
+                        <small class="d-block fw-bold ${idx === state.journeyStep ? 'text-white-50' : 'text-primary'}">Aşama ${st.step}</small>
+                        <span class="small fw-bold">${st.title.split('(')[0].trim()}</span>
+                    </button>
+                </div>
+            `).join('');
+
+            document.getElementById('journey-stage-card').innerHTML = `
+                <div class="row g-0">
+                    <div class="col-lg-5 position-relative bg-dark">
+                        <img src="${current.image}" onerror="handleImgFallback(this, '${current.title}')" alt="${current.title}" class="w-100 h-100" style="min-height:280px; object-fit:cover;">
+                        <div class="position-absolute bottom-0 start-0 end-0 p-3 d-flex flex-wrap gap-2">
+                            <span class="badge bg-dark bg-opacity-75 py-2 px-3"><i class="fa-regular fa-clock text-primary me-1"></i>${current.time}</span>
+                            <span class="badge bg-dark bg-opacity-75 py-2 px-3"><i class="fa-solid fa-layer-group text-primary me-1"></i>${current.depth}</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-7 p-4 p-lg-5 d-flex flex-column justify-content-between">
+                        <div>
+                            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill mb-3">
+                                <i class="fa-solid fa-book-open me-1"></i>Bilimsel Terim: ${current.term}
+                            </span>
+                            <h3 class="mb-3">${current.step}. ${current.title}</h3>
+                            <p class="lh-lg mb-4">${current.desc}</p>
+                            <div class="alert alert-warning d-flex align-items-start gap-2 small mb-4">
+                                <i class="fa-solid fa-lightbulb fs-5 mt-1"></i>
+                                <div><strong>Biliyor muydunuz?</strong><br>${current.fact}</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between border-top pt-3">
+                            <button onclick="setJourneyStep(${state.journeyStep - 1})" ${state.journeyStep === 0 ? 'disabled' : ''} class="btn btn-outline-secondary btn-sm px-3">
+                                <i class="fa-solid fa-arrow-left me-1"></i>Önceki Aşama
+                            </button>
+                            <button onclick="setJourneyStep(${state.journeyStep + 1})" ${state.journeyStep === stages.length - 1 ? 'disabled' : ''} class="btn btn-primary btn-sm px-3">
+                                Sonraki Aşama<i class="fa-solid fa-arrow-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setActiveEra(idx) {
+            state.activeEraIndex = idx;
+            renderEraTimeline();
+        }
+
+        function renderEraTimeline() {
+            const eras = STATIC_CONTENT.geologicalEras;
+            const era = eras[state.activeEraIndex];
+
+            document.getElementById('era-timeline-tabs').innerHTML = eras.map((item, idx) => `
+                <button onclick="setActiveEra(${idx})" class="btn btn-sm px-3 py-2 fw-bold ${idx === state.activeEraIndex ? 'btn-dark' : 'btn-white bg-white border'}">
+                    ${item.name} <span class="fw-normal opacity-75">(${item.span.split(' ')[0]} MYÖ)</span>
+                </button>
+            `).join('');
+
+            document.getElementById('era-timeline-detail').innerHTML = `
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 border-bottom pb-3 mb-4">
+                    <h4 class="mb-0">${era.name} Dönemi</h4>
+                    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill">${era.span}</span>
+                </div>
+                <div class="row g-3 small">
+                    <div class="col-md-6"><div class="p-3 bg-light rounded-3 h-100"><strong class="text-primary d-block mb-1"><i class="fa-solid fa-cloud-sun me-1"></i>İklim &amp; Coğrafya</strong>${era.climate}</div></div>
+                    <div class="col-md-6"><div class="p-3 bg-light rounded-3 h-100"><strong class="text-primary d-block mb-1"><i class="fa-solid fa-paw me-1"></i>Baskın Canlılar</strong>${era.creatures}</div></div>
+                    <div class="col-md-6"><div class="p-3 bg-light rounded-3 h-100"><strong class="text-primary d-block mb-1"><i class="fa-solid fa-star me-1"></i>Dönemin Dönüm Noktası</strong>${era.highlight}</div></div>
+                    <div class="col-md-6"><div class="p-3 bg-primary bg-opacity-10 border border-primary border-opacity-25 rounded-3 h-100"><strong class="text-primary d-block mb-1"><i class="fa-solid fa-map-pin me-1"></i>Anadolu &amp; Kocaeli İzi</strong><span class="text-dark fw-semibold">${era.anatolia}</span></div></div>
+                </div>
+            `;
+        }
+
+        function answerJourneyQuiz(qId, optIdx) {
+            state.quizAnswers[qId] = optIdx;
+            renderJourneyQuiz();
+        }
+
+        function resetJourneyQuiz() {
+            state.quizAnswers = {};
+            renderJourneyQuiz();
+        }
+
+        function renderJourneyQuiz() {
+            const container = document.getElementById('journey-quiz-container');
+            const resultBox = document.getElementById('journey-quiz-result');
+            let answered = 0, score = 0;
+
+            container.innerHTML = STATIC_CONTENT.journeyQuiz.map(q => {
+                const chosen = state.quizAnswers[q.id];
+                const isAnswered = chosen !== undefined;
+                if (isAnswered) { answered++; if (chosen === q.correct) score++; }
+
+                return `
+                    <div class="p-3 p-md-4 rounded-3 border bg-light border">
+                        <p class="fw-bold mb-3">${q.question}</p>
+                        <div class="row g-2">
+                            ${q.options.map((opt, idx) => {
+                                let cls = 'btn-white bg-white border text-dark';
+                                if (isAnswered) {
+                                    if (idx === q.correct) cls = 'btn-primary';
+                                    else if (idx === chosen) cls = 'btn-danger';
+                                    else cls = 'btn-outline-secondary opacity-50';
+                                }
+                                return `<div class="col-sm-4"><button onclick="answerJourneyQuiz('${q.id}', ${idx})" class="btn ${cls} w-100 text-start btn-sm py-2">${opt}</button></div>`;
+                            }).join('')}
+                        </div>
+                        ${isAnswered ? `<small class="d-block mt-3 fw-semibold ${chosen === q.correct ? 'text-primary' : 'text-danger'}"><i class="fa-solid ${chosen === q.correct ? 'fa-circle-check' : 'fa-circle-xmark'} me-1"></i><strong>${chosen === q.correct ? 'Doğru Cevap!' : 'Yanlış Cevap!'}</strong> ${q.explanation}</small>` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            if (answered === STATIC_CONTENT.journeyQuiz.length) {
+                resultBox.classList.remove('d-none');
+                resultBox.innerHTML = `<i class="fa-solid fa-award me-2"></i>Test Tamamlandı! Skorunuz: <strong>${score} / ${STATIC_CONTENT.journeyQuiz.length}</strong> — ${score === 3 ? 'Tebrikler, Genç Paleontolog rozetini kazandınız!' : 'Harika bir başlangıç, yukarıdaki aşamaları inceleyip tekrar deneyebilirsiniz!'}`;
+            } else {
+                resultBox.classList.add('d-none');
+            }
+        }
+
+        /* ==================== SAYILARLA PALAEOPARK (CHART.JS) ==================== */
+        function updateCounters() {
+            const f = state.stats.fossils.toLocaleString('tr-TR');
+            const v = state.stats.visitors.toLocaleString('tr-TR');
+            const elF = document.getElementById('counter-fossils');
+            if (elF) elF.textContent = f + '+';
+            const elV = document.getElementById('counter-visitors');
+            if (elV) elV.textContent = v + '+';
+            const elD = document.getElementById('counter-digs');
+            if (elD) elD.textContent = state.stats.digs;
+            const elE = document.getElementById('counter-experts');
+            if (elE) elE.textContent = state.stats.experts;
+
+            const kpiF = document.getElementById('stat-kpi-fossils');
+            if (kpiF) kpiF.textContent = f;
+            const kpiV = document.getElementById('stat-kpi-visitors');
+            if (kpiV) kpiV.textContent = v;
+        }
+
+        function renderCharts() {
+            try {
+                if (typeof Chart === 'undefined') return;
+                Object.values(state.charts).forEach(ch => ch && ch.destroy());
+
+                state.charts.era = new Chart(document.getElementById('chart-era-doughnut').getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Triyas Dönemi', 'Jura Dönemi', 'Kretase Dönemi', 'Senozoik & Diğer'],
+                        datasets: [{
+                            data: state.stats.eraData,
+                            backgroundColor: ['#1B7F4D', '#282F34', '#F59E0B', '#64748B'],
+                            borderWidth: 3,
+                            borderColor: '#ffffff'
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+                });
+
+                state.charts.visitors = new Chart(document.getElementById('chart-visitors-bar').getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['2022', '2023', '2024', '2025', '2026'],
+                        datasets: [{
+                            label: 'Yıllık Ziyaretçi',
+                            data: state.stats.yearlyVisitors,
+                            backgroundColor: '#1B7F4D',
+                            borderRadius: 8
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+                });
+
+                state.charts.excavation = new Chart(document.getElementById('chart-excavation-line').getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'],
+                        datasets: [
+                            { label: 'Sahadan Çıkarılan Fosil', data: state.stats.monthlyExcavation, borderColor: '#1B7F4D', backgroundColor: 'rgba(27,127,77,0.14)', fill: true, tension: 0.35, borderWidth: 3 },
+                            { label: 'Restorasyonu Tamamlanan', data: state.stats.monthlyRestored, borderColor: '#282F34', borderDash: [5, 5], tension: 0.35, borderWidth: 2.5 }
+                        ]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+                });
+            } catch (err) {
+                console.error('Chart hatası:', err);
+            }
+        }
+
+        /* ==================== İLETİŞİM FORMU ==================== */
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            state.messages.unshift({
+                id: Date.now(),
+                name: document.getElementById('contact-name').value.trim(),
+                email: document.getElementById('contact-email').value.trim(),
+                subject: document.getElementById('contact-subject').value.trim(),
+                message: document.getElementById('contact-message').value.trim(),
+                date: new Date().toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' })
+            });
+            savePersistedData();
+            document.getElementById('contact-form').reset();
+            showToast('Talebiniz kaydedildi ve müşteri ilişkileri temsilcisi (musteri.iliskileri@palaeopark.org.tr) paneline aktarıldı!', 'success');
+        }
+
+        /* ==================== GİZLİ YÖNETİCİ PANELİ ==================== */
+        let adminLoginModalInstance = null;
+
+        /* ==================== ZİYARETÇİ ÜYELİK (GİRİŞ YAP / KAYIT OL) ==================== */
+        const USER_STORAGE_KEY = 'palaeopark_member_v1';
+        let userAuthModalInstance = null;
+
+        function getCurrentMember() {
+            try {
+                const raw = localStorage.getItem(USER_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch { return null; }
+        }
+
+        function updateNavbarMemberUI() {
+            const area = document.getElementById('nav-user-area');
+            if (!area) return;
+            const member = getCurrentMember();
+            if (member) {
+                area.innerHTML = `
+                    <div class="dropdown">
+                        <button class="btn btn-outline-dark dropdown-toggle px-3 py-2 small fw-semibold" type="button" data-bs-toggle="dropdown">
+                            <i class="fa-solid fa-circle-user text-primary me-1"></i> ${member.name}
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><span class="dropdown-item-text small text-muted">${member.email}</span></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="event.preventDefault(); navigateTo('products', 'Tümü')"><i class="fa-solid fa-ticket text-primary me-2"></i>Bilet &amp; Turlar</a></li>
+                            <li><a class="dropdown-item text-danger" onclick="logoutMember()"><i class="fa-solid fa-right-from-bracket me-2"></i>Çıkış Yap</a></li>
+                        </ul>
+                    </div>
+                `;
+            } else {
+                area.innerHTML = `
+                    <button onclick="openUserAuthModal('login'); closeMobileNav()" class="btn btn-outline-primary px-3 py-2">
+                        <i class="fa-regular fa-user me-1"></i> Giriş Yap / Kayıt Ol
+                    </button>
+                `;
+            }
+        }
+
+        function openUserAuthModal(tab = 'login') {
+            switchUserAuthTab(tab);
+            userAuthModalInstance = bootstrap.Modal.getOrCreateInstance(document.getElementById('userAuthModal'));
+            userAuthModalInstance.show();
+        }
+
+        function switchUserAuthTab(tab) {
+            const loginForm = document.getElementById('user-login-form');
+            const regForm = document.getElementById('user-register-form');
+            const loginBtn = document.getElementById('auth-tab-login');
+            const regBtn = document.getElementById('auth-tab-register');
+
+            if (tab === 'register') {
+                loginForm.classList.add('d-none');
+                regForm.classList.remove('d-none');
+                regBtn.className = 'btn btn-primary fw-semibold';
+                loginBtn.className = 'btn btn-light border fw-semibold';
+            } else {
+                regForm.classList.add('d-none');
+                loginForm.classList.remove('d-none');
+                loginBtn.className = 'btn btn-primary fw-semibold';
+                regBtn.className = 'btn btn-light border fw-semibold';
+            }
+        }
+
+        function handleUserRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('user-reg-name').value.trim();
+            const email = document.getElementById('user-reg-email').value.trim();
+            localStorage.setItem(USER_STORAGE_KEY, JSON.stringify({ name, email }));
+            document.getElementById('user-register-form').reset();
+            if (userAuthModalInstance) userAuthModalInstance.hide();
+            updateNavbarMemberUI();
+            showToast(`Hoş geldiniz ${name}! Kaşif üyeliğiniz oluşturuldu.`, 'success');
+        }
+
+        function handleUserLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('user-login-email').value.trim();
+            const existing = getCurrentMember();
+            const name = existing && existing.email === email ? existing.name : email.split('@')[0];
+            localStorage.setItem(USER_STORAGE_KEY, JSON.stringify({ name, email }));
+            document.getElementById('user-login-form').reset();
+            if (userAuthModalInstance) userAuthModalInstance.hide();
+            updateNavbarMemberUI();
+            showToast(`Tekrar hoş geldiniz, ${name}!`, 'success');
+        }
+
+        function logoutMember() {
+            localStorage.removeItem(USER_STORAGE_KEY);
+            updateNavbarMemberUI();
+            showToast('Üye oturumunuz kapatıldı.', 'info');
+        }
+
+        function requestAdminAccess() {
+            if (state.isAdminAuthenticated) {
+                openAdminPanel();
+            } else {
+                document.getElementById('login-error-msg').classList.add('d-none');
+                document.getElementById('admin-login-form').reset();
+                adminLoginModalInstance = bootstrap.Modal.getOrCreateInstance(document.getElementById('adminLoginModal'));
+                adminLoginModalInstance.show();
+                if (window.innerWidth >= 992) {
+                    setTimeout(() => document.getElementById('login-username').focus(), 200);
+                }
+            }
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('login-username').value.trim();
+            const pass = document.getElementById('login-password').value;
+
+            if (user === 'admin' && pass === 'palaeo2026') {
+                state.isAdminAuthenticated = true;
+                if (adminLoginModalInstance) adminLoginModalInstance.hide();
+                openAdminPanel();
+                showToast('Yönetici oturumu açıldı. Hoş geldiniz!', 'success');
+            } else {
+                document.getElementById('login-error-msg').classList.remove('d-none');
+            }
+        }
+
+        function openAdminPanel() {
+            if (!state.isAdminAuthenticated) return requestAdminAccess();
+            document.getElementById('public-shell').classList.add('view-hidden');
+            document.getElementById('admin-shell').classList.remove('view-hidden');
+            document.getElementById('admin-ann-date').value = new Date().toISOString().slice(0, 10);
+            switchAdminTab('announcements');
+            window.scrollTo({ top: 0 });
+        }
+
+        function returnToPublicSite() {
+            document.getElementById('admin-shell').classList.add('view-hidden');
+            document.getElementById('public-shell').classList.remove('view-hidden');
+            if (window.location.hash === '#admin') history.replaceState(null, '', window.location.pathname + window.location.search);
+            navigateTo(state.currentView);
+        }
+
+        function logoutAdmin() {
+            state.isAdminAuthenticated = false;
+            returnToPublicSite();
+            showToast('Yönetici oturumundan güvenli çıkış yapıldı.', 'success');
+        }
+
+        function switchAdminTab(tab) {
+            const titles = {
+                announcements: 'Duyuru Yönetimi',
+                products: 'Ürün / Hizmet Yönetimi',
+                stats: 'İstatistik Yönetimi',
+                messages: 'Şikayet & Öneri Gelen Kutusu'
+            };
+            document.getElementById('admin-page-title').textContent = titles[tab] || 'Yönetim Paneli';
+            document.querySelectorAll('.admin-tab').forEach(el => el.classList.add('view-hidden'));
+            document.getElementById('admin-tab-' + tab).classList.remove('view-hidden');
+
+            document.querySelectorAll('.admin-nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('admin-nav-' + tab).classList.add('active');
+            renderAdminTables();
+        }
+
+        function renderAdminTables() {
+            const sortedAnn = getSortedAnnouncements();
+            document.getElementById('admin-ann-count').textContent = `${sortedAnn.length} Kayıt`;
+            document.getElementById('admin-ann-table').innerHTML = sortedAnn.map(a => `
+                <tr>
+                    <td class="text-muted text-nowrap">${formatDateTR(a.date)}</td>
+                    <td class="fw-semibold">${a.title}</td>
+                    <td><span class="badge bg-primary bg-opacity-10 text-primary">${a.category}</span></td>
+                    <td>${a.files.length} Dosya</td>
+                    <td class="text-end"><button onclick="deleteAnnouncement(${a.id})" class="btn btn-outline-danger btn-sm" title="Sil"><i class="fa-solid fa-trash"></i></button></td>
+                </tr>
+            `).join('');
+
+            document.getElementById('admin-prod-table').innerHTML = state.products.map(p => `
+                <tr>
+                    <td class="fw-semibold">${p.name}</td>
+                    <td>${p.category}</td>
+                    <td class="fw-bold text-primary">${formatPriceTL(p.price)}</td>
+                    <td class="text-end text-nowrap">
+                        <button onclick="startEditProduct(${p.id})" class="btn btn-outline-primary btn-sm me-1" title="Düzenle"><i class="fa-solid fa-pen-to-square"></i></button>
+                        <button onclick="deleteProduct(${p.id})" class="btn btn-outline-danger btn-sm" title="Sil"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+
+            document.getElementById('admin-stat-fossils').value = state.stats.fossils;
+            document.getElementById('admin-stat-visitors').value = state.stats.visitors;
+            document.getElementById('admin-stat-digs').value = state.stats.digs;
+            document.getElementById('admin-stat-experts').value = state.stats.experts;
+
+            document.getElementById('admin-msg-badge').textContent = state.messages.length;
+            const msgList = document.getElementById('admin-messages-list');
+            msgList.innerHTML = state.messages.length === 0
+                ? `<div class="p-4 text-center text-muted small">Henüz gelen mesaj bulunmuyor.</div>`
+                : state.messages.map(m => `
+                    <div class="list-group-item p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <strong>${m.subject}</strong>
+                            <small class="text-muted">${m.date}</small>
+                        </div>
+                        <small class="text-primary fw-semibold d-block mb-2">${m.name} &lt;${m.email}&gt;</small>
+                        <p class="small text-muted mb-0">${m.message}</p>
+                    </div>
+                `).join('');
+        }
+
+        function handleAddAnnouncement(e) {
+            e.preventDefault();
+            const pdfInput = document.getElementById('admin-ann-pdf');
+            const wordInput = document.getElementById('admin-ann-word');
+            const imgInput = document.getElementById('admin-ann-img');
+            const files = [];
+            if (pdfInput.files[0]) files.push({ name: pdfInput.files[0].name, type: 'pdf' });
+            if (wordInput.files[0]) files.push({ name: wordInput.files[0].name, type: 'word' });
+
+            let imgUrl = 'img/dino9.jpg';
+            if (imgInput.files[0]) {
+                files.push({ name: imgInput.files[0].name, type: 'image' });
+                imgUrl = URL.createObjectURL(imgInput.files[0]);
+            }
+
+            state.announcements.unshift({
+                id: Date.now(),
+                title: document.getElementById('admin-ann-title').value.trim(),
+                category: document.getElementById('admin-ann-cat').value,
+                content: document.getElementById('admin-ann-content').value.trim(),
+                date: document.getElementById('admin-ann-date').value,
+                image: imgUrl,
+                files
+            });
+            savePersistedData();
+            document.getElementById('admin-ann-form').reset();
+            document.getElementById('admin-ann-date').value = new Date().toISOString().slice(0, 10);
+            renderAdminTables();
+            showToast('Yeni duyuru yayınlandı ve kaydedildi!', 'success');
+        }
+
+        function deleteAnnouncement(id) {
+            state.announcements = state.announcements.filter(a => a.id !== id);
+            savePersistedData();
+            renderAdminTables();
+            showToast('Duyuru silindi.', 'success');
+        }
+
+        function startEditProduct(id) {
+            const p = state.products.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('admin-prod-edit-id').value = p.id;
+            document.getElementById('admin-prod-name').value = p.name;
+            document.getElementById('admin-prod-cat').value = p.category;
+            document.getElementById('admin-prod-price').value = p.price;
+            document.getElementById('admin-prod-specs').value = p.specs.join(', ');
+            document.getElementById('admin-prod-img').value = p.image;
+            document.getElementById('admin-prod-desc').value = p.fullDesc;
+
+            document.getElementById('admin-prod-form-title').innerHTML = `<i class="fa-solid fa-pen-to-square text-primary me-2"></i>Ürün / Hizmet Düzenle`;
+            document.getElementById('admin-prod-submit-btn').innerHTML = `<i class="fa-solid fa-floppy-disk me-2"></i>Değişiklikleri Kaydet`;
+            document.getElementById('admin-prod-cancel-edit').classList.remove('d-none');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cancelEditProduct() {
+            document.getElementById('admin-prod-form').reset();
+            document.getElementById('admin-prod-edit-id').value = '';
+            document.getElementById('admin-prod-form-title').innerHTML = `<i class="fa-solid fa-cube text-primary me-2"></i>Yeni Ürün / Hizmet Ekle`;
+            document.getElementById('admin-prod-submit-btn').innerHTML = `<i class="fa-solid fa-plus me-2"></i>Ürünü Kaydet`;
+            document.getElementById('admin-prod-cancel-edit').classList.add('d-none');
+        }
+
+        function handleSaveProduct(e) {
+            e.preventDefault();
+            const editId = document.getElementById('admin-prod-edit-id').value;
+            const name = document.getElementById('admin-prod-name').value.trim();
+            const category = document.getElementById('admin-prod-cat').value;
+            const price = Number(document.getElementById('admin-prod-price').value);
+            const specsRaw = document.getElementById('admin-prod-specs').value.trim();
+            const img = document.getElementById('admin-prod-img').value.trim() || 'img/dino1.jpg';
+            const desc = document.getElementById('admin-prod-desc').value.trim();
+            const specs = specsRaw ? specsRaw.split(',').map(s => s.trim()).filter(Boolean) : ['PalaeoPark Orijinal Ürünü'];
+
+            if (editId) {
+                const idx = state.products.findIndex(p => p.id === Number(editId));
+                if (idx !== -1) {
+                    state.products[idx] = { ...state.products[idx], name, category, price, shortDesc: desc.slice(0, 110) + (desc.length > 110 ? '...' : ''), fullDesc: desc, image: img, specs };
+                    showToast('Ürün bilgileri güncellendi!', 'success');
+                }
+                cancelEditProduct();
+            } else {
+                state.products.unshift({
+                    id: Date.now(),
+                    name, category, price, badge: 'Yeni Eklendi',
+                    shortDesc: desc.slice(0, 110) + (desc.length > 110 ? '...' : ''),
+                    fullDesc: desc, image: img, specs
+                });
+                document.getElementById('admin-prod-form').reset();
+                showToast('Yeni ürün/hizmet kataloğa eklendi!', 'success');
+            }
+            savePersistedData();
+            renderAdminTables();
+        }
+
+        function deleteProduct(id) {
+            if (state.products.length <= 3) {
+                showToast('Ana sayfa slider için en az 3 ürün bulunmalıdır.', 'error');
+                return;
+            }
+            state.products = state.products.filter(p => p.id !== id);
+            savePersistedData();
+            renderAdminTables();
+            showToast('Ürün katalogdan kaldırıldı.', 'success');
+        }
+
+        function handleUpdateStats(e) {
+            e.preventDefault();
+            state.stats.fossils = Number(document.getElementById('admin-stat-fossils').value) || state.stats.fossils;
+            state.stats.visitors = Number(document.getElementById('admin-stat-visitors').value) || state.stats.visitors;
+            state.stats.digs = Number(document.getElementById('admin-stat-digs').value) || state.stats.digs;
+            state.stats.experts = Number(document.getElementById('admin-stat-experts').value) || state.stats.experts;
+            state.stats.yearlyVisitors[4] = state.stats.visitors;
+            savePersistedData();
+            updateCounters();
+            showToast('İstatistikler ve grafik verileri güncellendi!', 'success');
+        }
+
+        /* ==================== BAŞLATMA & KISAYOLLAR ==================== */
+        window.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+                e.preventDefault();
+                requestAdminAccess();
+            }
+        });
+
+        window.addEventListener('hashchange', () => {
+            if (window.location.hash === '#admin') requestAdminAccess();
+        });
+
+       window.addEventListener('DOMContentLoaded', () => {
+   try {
+    if (typeof WOW === 'function') {
+        new WOW().init();
+    }
+} catch (e) {
+    console.warn('WOW başlatılamadı:', e);
+}
+    updateNavbarMemberUI();
+    navigateTo('home');
+    const isAdminUrl = window.location.hash === '#admin' || window.location.pathname.replace(/\/$/, '').endsWith('/admin');
+    if (isAdminUrl) requestAdminAccess();
+});
+    </script>
+</body>
+</html>
